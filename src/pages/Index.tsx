@@ -1,13 +1,298 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Scissors, Sparkles, Heart, ChevronDown, Star, Phone } from 'lucide-react';
+import Layout from '@/components/Layout';
+import { AnimatedSection, FadeIn, ScaleIn, ParallaxImage } from '@/components/animations/AnimatedSection';
+import heroImage from '@/assets/hero-salon.jpg';
+import hairImage from '@/assets/service-hair.jpg';
+import skinImage from '@/assets/service-skin.jpg';
+import makeupImage from '@/assets/service-makeup.jpg';
 
 const Index = () => {
+  const services = [
+    {
+      title: 'Hair',
+      description: 'Transform your look with expert styling, coloring, and treatments.',
+      image: hairImage,
+      link: '/hair',
+      icon: Scissors,
+    },
+    {
+      title: 'Skin',
+      description: 'Rejuvenate your skin with premium facials, threading, and waxing.',
+      image: skinImage,
+      link: '/skin',
+      icon: Sparkles,
+    },
+    {
+      title: 'Makeup',
+      description: 'Look stunning for any occasion with our professional makeup artists.',
+      image: makeupImage,
+      link: '/makeup',
+      icon: Heart,
+    },
+  ];
+
+  const highlights = [
+    { title: 'Experienced Stylists', description: 'Over 10 years of expertise in hair, skin & makeup artistry.' },
+    { title: 'Premium Products', description: 'We use only professional-grade, tested products from top brands.' },
+    { title: 'Personalized Care', description: 'Every service is tailored to your unique needs and preferences.' },
+    { title: 'Hygienic Environment', description: 'Sanitized tools and clean spaces for your safety and comfort.' },
+  ];
+
+  const testimonials = [
+    { name: 'Priya M.', text: 'The bridal makeup was absolutely stunning! Everyone complimented my look. Thank you Sai Salon!', rating: 5 },
+    { name: 'Ananya R.', text: 'Best hair spa experience ever. My hair has never felt so soft and healthy. Highly recommend!', rating: 5 },
+    { name: 'Kavitha S.', text: 'The team is so professional and friendly. I always leave feeling beautiful and confident.', rating: 5 },
+  ];
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
-    </div>
+    <Layout>
+      {/* Hero Section */}
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        {/* Background Image with Overlay */}
+        <div className="absolute inset-0">
+          <img 
+            src={heroImage} 
+            alt="Sai Salon Interior" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary/60 to-primary/90" />
+        </div>
+
+        {/* Hero Content */}
+        <div className="relative z-10 container mx-auto px-4 lg:px-8 text-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
+            className="mb-8"
+          >
+            <span className="inline-block px-4 py-2 bg-accent/20 text-accent rounded-full text-sm font-medium tracking-wide mb-6">
+              Premium Salon in Bangalore
+            </span>
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
+            className="font-heading text-4xl md:text-6xl lg:text-7xl font-bold text-cream mb-6 leading-tight"
+          >
+            Redefining
+            <span className="block text-gradient-gold">Hair, Skin & Makeup</span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4, ease: 'easeOut' }}
+            className="text-cream-dark text-lg md:text-xl max-w-2xl mx-auto mb-10"
+          >
+            Experience luxury beauty services with personalized care from our expert stylists.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.6, ease: 'easeOut' }}
+            className="flex flex-col sm:flex-row gap-4 justify-center"
+          >
+            <Link to="/contact" className="btn-hero">
+              Book Appointment
+              <ArrowRight className="w-5 h-5" />
+            </Link>
+            <Link to="/hair" className="btn-hero-outline">
+              Explore Services
+            </Link>
+          </motion.div>
+        </div>
+
+        {/* Scroll Indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.2, duration: 0.8 }}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        >
+          <motion.div 
+            animate={{ y: [0, 10, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+            className="flex flex-col items-center text-cream-dark"
+          >
+            <span className="text-xs tracking-widest uppercase mb-2">Scroll</span>
+            <ChevronDown className="w-5 h-5" />
+          </motion.div>
+        </motion.div>
+      </section>
+
+      {/* Services Section */}
+      <section className="py-24 lg:py-32 bg-cream">
+        <div className="container mx-auto px-4 lg:px-8">
+          <AnimatedSection className="text-center mb-16">
+            <span className="inline-block text-accent font-medium tracking-wide uppercase text-sm mb-4">
+              Our Services
+            </span>
+            <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
+              Beauty Redefined
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              From stunning hair transformations to radiant skin treatments and flawless makeup artistry.
+            </p>
+          </AnimatedSection>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {services.map((service, index) => (
+              <FadeIn key={service.title} delay={index * 0.2}>
+                <Link 
+                  to={service.link}
+                  className="group block relative overflow-hidden rounded-3xl aspect-[3/4] shadow-luxury-lg"
+                >
+                  <img 
+                    src={service.image} 
+                    alt={service.title}
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/40 to-transparent" />
+                  
+                  <div className="absolute inset-0 flex flex-col justify-end p-8">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="p-2.5 bg-accent rounded-full">
+                        <service.icon className="w-5 h-5 text-accent-foreground" />
+                      </div>
+                      <h3 className="font-heading text-2xl font-bold text-cream">
+                        {service.title}
+                      </h3>
+                    </div>
+                    <p className="text-cream-dark mb-6">
+                      {service.description}
+                    </p>
+                    <span className="inline-flex items-center gap-2 text-accent font-medium group-hover:gap-3 transition-all">
+                      View {service.title} Services
+                      <ArrowRight className="w-4 h-4" />
+                    </span>
+                  </div>
+                </Link>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Sai Salon */}
+      <section className="py-24 lg:py-32 bg-background">
+        <div className="container mx-auto px-4 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <AnimatedSection>
+              <span className="inline-block text-accent font-medium tracking-wide uppercase text-sm mb-4">
+                Why Choose Us
+              </span>
+              <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
+                Why Sai Salon?
+              </h2>
+              <p className="text-muted-foreground mb-10 text-lg">
+                We believe every client deserves a personalized beauty experience. Our commitment to excellence sets us apart.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                {highlights.map((item, index) => (
+                  <FadeIn key={item.title} delay={index * 0.1} direction="left">
+                    <div className="service-card">
+                      <div className="w-10 h-10 bg-accent/10 rounded-xl flex items-center justify-center mb-4">
+                        <Sparkles className="w-5 h-5 text-accent" />
+                      </div>
+                      <h4 className="font-heading font-semibold text-lg mb-2">{item.title}</h4>
+                      <p className="text-muted-foreground text-sm">{item.description}</p>
+                    </div>
+                  </FadeIn>
+                ))}
+              </div>
+            </AnimatedSection>
+
+            <ScaleIn delay={0.3}>
+              <div className="relative">
+                <ParallaxImage 
+                  src={hairImage} 
+                  alt="Salon Experience" 
+                  className="rounded-3xl aspect-[4/5]"
+                />
+                <div className="absolute -bottom-8 -left-8 bg-card p-6 rounded-2xl shadow-luxury-lg max-w-[260px]">
+                  <div className="flex items-center gap-2 mb-2">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-gold text-gold" />
+                    ))}
+                  </div>
+                  <p className="text-sm text-muted-foreground">
+                    "Best salon experience in Bangalore!"
+                  </p>
+                </div>
+              </div>
+            </ScaleIn>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-24 lg:py-32 bg-primary text-primary-foreground">
+        <div className="container mx-auto px-4 lg:px-8">
+          <AnimatedSection className="text-center mb-16">
+            <span className="inline-block text-gold font-medium tracking-wide uppercase text-sm mb-4">
+              Testimonials
+            </span>
+            <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
+              What Our Clients Say
+            </h2>
+          </AnimatedSection>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {testimonials.map((item, index) => (
+              <FadeIn key={item.name} delay={index * 0.2}>
+                <div className="bg-charcoal p-8 rounded-3xl">
+                  <div className="flex items-center gap-1 mb-4">
+                    {[...Array(item.rating)].map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-gold text-gold" />
+                    ))}
+                  </div>
+                  <p className="text-cream-dark mb-6 italic">"{item.text}"</p>
+                  <p className="font-heading font-semibold text-cream">{item.name}</p>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-24 lg:py-32 bg-cream">
+        <div className="container mx-auto px-4 lg:px-8">
+          <AnimatedSection className="text-center max-w-3xl mx-auto">
+            <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
+              Ready for Your Transformation?
+            </h2>
+            <p className="text-muted-foreground text-lg mb-10">
+              Book your appointment today and experience the Sai Salon difference.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a 
+                href="tel:08035534990" 
+                className="btn-hero"
+              >
+                <Phone className="w-5 h-5" />
+                Call Now
+              </a>
+              <a 
+                href="https://wa.me/918123572272" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="btn-gold"
+              >
+                WhatsApp Us
+              </a>
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+    </Layout>
   );
 };
 
