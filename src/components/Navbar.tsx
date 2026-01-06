@@ -18,7 +18,6 @@ const navLinks = [
   { name: 'Resources', path: '/resources' },
   { name: 'About Us', path: '/about' },
   { name: 'Contact Us', path: '/contact' },
-  { name: 'Salon Dashboard', path: '/dashboard' },
 ];
 
 export const Navbar = () => {
