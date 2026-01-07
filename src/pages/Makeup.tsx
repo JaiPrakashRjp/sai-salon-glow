@@ -1,48 +1,82 @@
 import { motion } from 'framer-motion';
-import { Heart, Crown, Sparkles, Camera, Star } from 'lucide-react';
+import { Crown, Heart, Sparkles, Camera, Star } from 'lucide-react';
 import Layout from '@/components/Layout';
-import { AnimatedSection, FadeIn } from '@/components/animations/AnimatedSection';
+import { AnimatedSection } from '@/components/animations/AnimatedSection';
+import MenuCard from '@/components/MenuCard';
 import makeupImage from '@/assets/service-makeup.jpg';
 
 const Makeup = () => {
-  const makeupServices = [
-    {
-      name: 'Bridal Makeup',
-      description: 'Your dream bridal look with HD, airbrush, or traditional techniques. Long-lasting, camera-ready perfection.',
-      icon: Crown,
-      ideal: 'Weddings, Receptions',
-    },
-    {
-      name: 'Engagement / Reception Makeup',
-      description: 'Glamorous yet elegant looks perfect for engagement ceremonies and reception parties.',
-      icon: Heart,
-      ideal: 'Engagements, Pre-wedding',
-    },
-    {
-      name: 'Party & Occasion Makeup',
-      description: 'Stand out at any event with professional makeup tailored to your outfit and style.',
-      icon: Sparkles,
-      ideal: 'Parties, Festivals, Events',
-    },
-    {
-      name: 'Simple Day Makeup',
-      description: 'Enhance your natural beauty with subtle, fresh makeup for everyday occasions.',
-      icon: Star,
-      ideal: 'Office, Casual outings',
-    },
-    {
-      name: 'Complete Makeover Packages',
-      description: 'Full transformation including hair styling, skin prep, and professional makeup.',
-      icon: Camera,
-      ideal: 'Photo shoots, Special days',
-    },
-    {
-      name: 'Saree Draping & Styling',
-      description: 'Expert saree draping in various styles to complement your look perfectly.',
-      icon: Crown,
-      ideal: 'All occasions',
-    },
-  ];
+  const bridalMenu = {
+    title: 'Bridal & Wedding',
+    subtitle: 'Your dream look for the most special day',
+    sections: [
+      {
+        title: 'Bridal Services',
+        icon: <Crown className="w-5 h-5" />,
+        items: [
+          { name: 'Bridal Makeup - HD', description: 'High-definition makeup for flawless photos and videos' },
+          { name: 'Bridal Makeup - Airbrush', description: 'Long-lasting, lightweight finish that stays perfect all day' },
+          { name: 'Bridal Makeup - Traditional', description: 'Classic bridal look with traditional techniques' },
+          { name: 'Engagement Makeup', description: 'Glamorous yet elegant look for your engagement ceremony' },
+          { name: 'Reception Makeup', description: 'Stunning transformation for your reception party' },
+        ],
+        note: 'Pre-bridal packages available. Enquire for details.',
+      },
+    ],
+  };
+
+  const partyMenu = {
+    title: 'Party & Occasions',
+    subtitle: 'Stand out at any event',
+    sections: [
+      {
+        title: 'Event Makeup',
+        icon: <Sparkles className="w-5 h-5" />,
+        items: [
+          { name: 'Party Makeup', description: 'Glamorous look tailored to your outfit and style' },
+          { name: 'Festival Makeup', description: 'Vibrant, long-lasting makeup for festive celebrations' },
+          { name: 'Corporate Event Makeup', description: 'Professional yet polished look for work events' },
+          { name: 'Photo Shoot Makeup', description: 'Camera-ready makeup for professional shoots' },
+        ],
+      },
+      {
+        title: 'Everyday Looks',
+        icon: <Star className="w-5 h-5" />,
+        items: [
+          { name: 'Simple Day Makeup', description: 'Enhance natural beauty with subtle, fresh makeup' },
+          { name: 'Office Makeup', description: 'Professional and polished for the workplace' },
+          { name: 'Casual Outing Makeup', description: 'Light, refreshing look for any day' },
+        ],
+      },
+    ],
+  };
+
+  const packagesMenu = {
+    title: 'Makeover Packages',
+    subtitle: 'Complete transformation experiences',
+    sections: [
+      {
+        title: 'Complete Makeovers',
+        icon: <Camera className="w-5 h-5" />,
+        items: [
+          { name: 'Complete Makeover - Basic', description: 'Hair styling + makeup for a refreshed look' },
+          { name: 'Complete Makeover - Premium', description: 'Skin prep + hair styling + professional makeup' },
+          { name: 'Complete Makeover - Luxury', description: 'Full transformation with all premium services' },
+        ],
+      },
+      {
+        title: 'Saree Draping',
+        icon: <Heart className="w-5 h-5" />,
+        items: [
+          { name: 'Traditional Saree Draping', description: 'Classic draping styles for any occasion' },
+          { name: 'Modern Saree Draping', description: 'Contemporary styles for a trendy look' },
+          { name: 'Bridal Saree Draping', description: 'Expert draping for your wedding day' },
+          { name: 'Lehenga Styling', description: 'Perfect pleating and styling for lehengas' },
+        ],
+        note: 'Follow @saree_drapist_manjula on Instagram for inspiration',
+      },
+    ],
+  };
 
   return (
     <Layout>
@@ -71,36 +105,25 @@ const Makeup = () => {
         </div>
       </section>
 
-      {/* Makeup Services */}
-      <section className="py-20 lg:py-28 bg-cream">
+      {/* Menu Cards */}
+      <section className="py-16 lg:py-24 bg-cream">
         <div className="container mx-auto px-4 lg:px-8">
           <AnimatedSection className="mb-12 text-center">
             <span className="inline-block text-accent font-medium tracking-wide uppercase text-sm mb-4">
-              Our Expertise
+              Our Services
             </span>
-            <h2 className="font-heading text-2xl md:text-3xl lg:text-4xl font-bold mb-4">
-              Makeup Services
+            <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4">
+              Makeup Service Menu
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Professional makeup for every occasion, using premium products for long-lasting, camera-ready results.
+              Professional makeup for every occasion, using premium products
             </p>
           </AnimatedSection>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {makeupServices.map((service, index) => (
-              <FadeIn key={service.name} delay={index * 0.1}>
-                <div className="service-card h-full group">
-                  <div className="w-14 h-14 bg-accent/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-accent group-hover:scale-110 transition-all duration-300">
-                    <service.icon className="w-7 h-7 text-accent group-hover:text-accent-foreground transition-colors" />
-                  </div>
-                  <h4 className="font-heading font-semibold text-xl mb-3">{service.name}</h4>
-                  <p className="text-muted-foreground text-sm mb-4">{service.description}</p>
-                  <div className="inline-flex items-center gap-2 text-xs font-medium text-gold bg-gold/10 px-3 py-1.5 rounded-full">
-                    Ideal for: {service.ideal}
-                  </div>
-                </div>
-              </FadeIn>
-            ))}
+          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+            <MenuCard {...bridalMenu} />
+            <MenuCard {...partyMenu} />
+            <MenuCard {...packagesMenu} />
           </div>
         </div>
       </section>
