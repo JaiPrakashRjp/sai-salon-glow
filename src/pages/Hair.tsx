@@ -163,7 +163,7 @@ const Hair = () => {
             </p>
           </AnimatedSection>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="flex flex-col gap-8 max-w-3xl mx-auto">
             <MenuCard {...oilTreatmentMenu} />
             <MenuCard {...haircutMenu} />
             <MenuCard {...colorMenu} />
