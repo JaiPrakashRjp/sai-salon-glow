@@ -1,75 +1,125 @@
 import { motion } from 'framer-motion';
-import { Scissors, Droplets, Palette, SprayCan, Sparkles } from 'lucide-react';
+import { Scissors, Droplets, Palette, Sparkles } from 'lucide-react';
 import Layout from '@/components/Layout';
-import { AnimatedSection, FadeIn } from '@/components/animations/AnimatedSection';
+import { AnimatedSection } from '@/components/animations/AnimatedSection';
+import MenuCard from '@/components/MenuCard';
 import hairImage from '@/assets/service-hair.jpg';
 
 const Hair = () => {
-  const oilTreatments = [
-    { name: 'Pure Coconut Oil Head Massage', benefit: 'Deep nourishment and relaxation for scalp and hair.' },
-    { name: 'Shrigandham Oil Head Massage', benefit: 'Traditional Ayurvedic formula for stress relief.' },
-    { name: 'Navratna Oil Head Massage', benefit: 'Cooling and refreshing for the scalp.' },
-    { name: 'Pure Castor Oil Treatment', benefit: 'Improves overall hair nourishment and strength.' },
-    { name: 'Rosemary Oil Treatment', benefit: 'Promotes hair growth and increases thickness.' },
-    { name: 'Tea Tree Oil Treatment', benefit: 'Prevents dryness and keeps scalp flake-free.' },
-    { name: 'Olive Oil Treatment', benefit: 'Deep moisturizing, softening, and conditioning.' },
-    { name: 'Almond Oil Treatment', benefit: 'Repairs damaged hair and enhances firmness.' },
-  ];
-
-  const haircutServices = {
-    general: [
-      'Basic Haircut with Blow Dry',
-      'Advanced Haircut with Blow Dry',
-      'Hair Wash with Shampoo',
-      'Hair Wash with Shampoo & Conditioner',
-      'Blow Style & Setting',
-    ],
-    men: [
-      'Beard Trim',
-      'Beard Trim with Shape',
-    ],
-    kids: [
-      'Kids Haircut (below 5 yrs)',
-      'Kids Change of Hairstyle',
-      "Boy's Haircut (below 15 yrs)",
-      "Boy's Change of Hairstyle",
+  const oilTreatmentMenu = {
+    title: 'Head Massage & Oil Treatments',
+    subtitle: 'Relaxing, scalp-focused services for nourishment',
+    sections: [
+      {
+        title: 'Oil Massages',
+        icon: <Droplets className="w-5 h-5" />,
+        items: [
+          { name: 'Pure Coconut Oil Head Massage', description: 'Deep nourishment and relaxation for scalp and hair' },
+          { name: 'Shrigandham Oil Head Massage', description: 'Traditional Ayurvedic formula for stress relief' },
+          { name: 'Navratna Oil Head Massage', description: 'Cooling and refreshing for the scalp' },
+        ],
+      },
+      {
+        title: 'Oil Treatments',
+        icon: <Sparkles className="w-5 h-5" />,
+        items: [
+          { name: 'Pure Castor Oil Treatment', description: 'Improves overall hair nourishment and strength' },
+          { name: 'Rosemary Oil Treatment', description: 'Promotes hair growth and increases thickness' },
+          { name: 'Tea Tree Oil Treatment', description: 'Prevents dryness and keeps scalp flake-free' },
+          { name: 'Olive Oil Treatment', description: 'Deep moisturizing, softening, and conditioning' },
+          { name: 'Almond Oil Treatment', description: 'Repairs damaged hair and enhances firmness' },
+        ],
+        note: 'Essential oil upgrades available upon request',
+      },
     ],
   };
 
-  const colorBrands = [
-    'Garnier', 'Raaga', 'Matrix', 'Majirel (L\'Oréal)', 'iNOA (L\'Oréal)', 'Wella', 'Schwarzkopf'
-  ];
+  const haircutMenu = {
+    title: 'Haircut & Styling',
+    subtitle: 'Fresh, clean cuts with professional finishing',
+    sections: [
+      {
+        title: 'General',
+        icon: <Scissors className="w-5 h-5" />,
+        items: [
+          { name: 'Basic Haircut with Blow Dry', description: 'Classic cut with professional blow dry finish' },
+          { name: 'Advanced Haircut with Blow Dry', description: 'Trendy styles with precision cutting' },
+          { name: 'Hair Wash with Shampoo', description: 'Refreshing wash with premium shampoo' },
+          { name: 'Hair Wash with Shampoo & Conditioner', description: 'Complete wash for silky smooth hair' },
+          { name: 'Blow Style & Setting', description: 'Professional styling for any occasion' },
+        ],
+      },
+      {
+        title: "Men's Services",
+        items: [
+          { name: 'Beard Trim', description: 'Clean and precise beard maintenance' },
+          { name: 'Beard Trim with Shape', description: 'Sculpted beard shaping for a sharp look' },
+        ],
+      },
+      {
+        title: 'Kids & Boys',
+        items: [
+          { name: 'Kids Haircut (below 5 yrs)', description: 'Gentle cuts for little ones' },
+          { name: 'Kids Change of Hairstyle', description: 'Fun new looks for children' },
+          { name: "Boy's Haircut (below 15 yrs)", description: 'Trendy cuts for young boys' },
+          { name: "Boy's Change of Hairstyle", description: 'Fresh style transformations' },
+        ],
+      },
+    ],
+  };
 
-  const advancedTreatments = [
-    { 
-      name: 'Anti-Dandruff Hair Spa', 
-      benefits: ['Scalp flake-free', 'Removes excess scalp oil', 'Prevents dryness']
-    },
-    { 
-      name: 'Hairfall-Reduction Hair Spa', 
-      benefits: ['Reduces hair fall', 'Thicker, fuller appearance', 'Nourishes scalp']
-    },
-    { 
-      name: 'Smoothening & Anti-Frizz Hair Spa', 
-      benefits: ['Tames frizz', 'Adds shine', 'Smooth, manageable hair']
-    },
-    { 
-      name: 'Hair Growth Treatment (Rosemary Oil)', 
-      benefits: ['Reduces breakage', 'Nourishes scalp', 'Strengthens follicles']
-    },
-    { 
-      name: 'Hair Straightening / Smoothening', 
-      benefits: ['Long-lasting straight hair', 'Frizz control', 'Silky finish']
-    },
-    { 
-      name: 'Keratin Hair Taming', 
-      benefits: ['Deep conditioning', 'Reduces styling time', 'Healthy shine']
-    },
-    { 
-      name: 'Protein Hair Botox', 
-      benefits: ['Repairs damage', 'Restores elasticity', 'Volume and bounce']
-    },
-  ];
+  const colorMenu = {
+    title: 'Hair Colouring',
+    subtitle: 'Ammonia-free professional colour services',
+    sections: [
+      {
+        title: 'Premium Brands Available',
+        icon: <Palette className="w-5 h-5" />,
+        items: [
+          { name: 'Garnier', description: 'Trusted quality for vibrant colours' },
+          { name: 'Raaga', description: 'Natural-looking results' },
+          { name: 'Matrix', description: 'Professional salon-grade colours' },
+          { name: 'Majirel (L\'Oréal)', description: 'Long-lasting, rich tones' },
+          { name: 'iNOA (L\'Oréal)', description: 'Oil-based, ammonia-free formula' },
+          { name: 'Wella', description: 'Brilliant colour with shine' },
+          { name: 'Schwarzkopf', description: 'Expert colour technology' },
+        ],
+      },
+      {
+        title: 'Highlights',
+        items: [
+          { name: 'Streax Highlights', description: 'Per line application for subtle dimension' },
+          { name: 'Global Highlights', description: 'Per section for all-over brightness' },
+        ],
+        note: 'Root touch-up available at special pricing. Enquire at salon.',
+      },
+    ],
+  };
+
+  const treatmentMenu = {
+    title: 'Hair Treatments & Advanced Services',
+    subtitle: 'Premium treatments for healthier, shinier hair',
+    sections: [
+      {
+        title: 'Hair Spa',
+        icon: <Sparkles className="w-5 h-5" />,
+        items: [
+          { name: 'Anti-Dandruff Hair Spa', description: 'Flake-free scalp, removes excess oil, prevents dryness' },
+          { name: 'Hairfall-Reduction Hair Spa', description: 'Reduces hair fall, thicker appearance, nourishes scalp' },
+          { name: 'Smoothening & Anti-Frizz Hair Spa', description: 'Tames frizz, adds shine, manageable hair' },
+          { name: 'Hair Growth Treatment (Rosemary)', description: 'Reduces breakage, nourishes scalp, strengthens follicles' },
+        ],
+      },
+      {
+        title: 'Advanced Treatments',
+        items: [
+          { name: 'Hair Straightening / Smoothening', description: 'Long-lasting straight hair, frizz control, silky finish' },
+          { name: 'Keratin Hair Taming', description: 'Deep conditioning, reduces styling time, healthy shine' },
+          { name: 'Protein Hair Botox', description: 'Repairs damage, restores elasticity, volume and bounce' },
+        ],
+      },
+    ],
+  };
 
   return (
     <Layout>
@@ -98,170 +148,26 @@ const Hair = () => {
         </div>
       </section>
 
-      {/* Oil Treatments */}
-      <section className="py-20 lg:py-28 bg-cream">
-        <div className="container mx-auto px-4 lg:px-8">
-          <AnimatedSection className="mb-12">
-            <div className="flex items-center gap-3 mb-4">
-              <Droplets className="w-6 h-6 text-accent" />
-              <h2 className="font-heading text-2xl md:text-3xl font-bold">Head Massage & Oil Treatments</h2>
-            </div>
-            <p className="text-muted-foreground max-w-2xl">
-              Relaxing, scalp-focused services designed to nourish your hair and calm your mind.
-            </p>
-          </AnimatedSection>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {oilTreatments.map((item, index) => (
-              <FadeIn key={item.name} delay={index * 0.05}>
-                <div className="service-card h-full">
-                  <h4 className="font-heading font-semibold text-lg mb-2">{item.name}</h4>
-                  <p className="text-muted-foreground text-sm">{item.benefit}</p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-          <p className="text-sm text-muted-foreground mt-6 italic">
-            * Essential oil upgrades available upon request.
-          </p>
-        </div>
-      </section>
-
-      {/* Haircut & Styling */}
-      <section className="py-20 lg:py-28 bg-background">
-        <div className="container mx-auto px-4 lg:px-8">
-          <AnimatedSection className="mb-12">
-            <div className="flex items-center gap-3 mb-4">
-              <Scissors className="w-6 h-6 text-accent" />
-              <h2 className="font-heading text-2xl md:text-3xl font-bold">Haircut & Styling</h2>
-            </div>
-            <p className="text-muted-foreground max-w-2xl">
-              Fresh, clean cuts with professional finishing and styling for everyone.
-            </p>
-          </AnimatedSection>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <FadeIn delay={0.1}>
-              <div className="service-card">
-                <h4 className="font-heading font-semibold text-lg mb-4 flex items-center gap-2">
-                  <Scissors className="w-5 h-5 text-accent" /> General
-                </h4>
-                <ul className="space-y-3">
-                  {haircutServices.general.map((service) => (
-                    <li key={service} className="text-muted-foreground text-sm flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 bg-accent rounded-full mt-2" />
-                      {service}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </FadeIn>
-
-            <FadeIn delay={0.2}>
-              <div className="service-card">
-                <h4 className="font-heading font-semibold text-lg mb-4">Men's Services</h4>
-                <ul className="space-y-3">
-                  {haircutServices.men.map((service) => (
-                    <li key={service} className="text-muted-foreground text-sm flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 bg-accent rounded-full mt-2" />
-                      {service}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </FadeIn>
-
-            <FadeIn delay={0.3}>
-              <div className="service-card">
-                <h4 className="font-heading font-semibold text-lg mb-4">Kids & Boys</h4>
-                <ul className="space-y-3">
-                  {haircutServices.kids.map((service) => (
-                    <li key={service} className="text-muted-foreground text-sm flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 bg-accent rounded-full mt-2" />
-                      {service}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-
-      {/* Hair Colouring */}
-      <section className="py-20 lg:py-28 bg-primary text-primary-foreground">
+      {/* Menu Cards */}
+      <section className="py-16 lg:py-24 bg-cream">
         <div className="container mx-auto px-4 lg:px-8">
           <AnimatedSection className="mb-12 text-center">
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <Palette className="w-6 h-6 text-gold" />
-              <h2 className="font-heading text-2xl md:text-3xl font-bold">Hair Colouring</h2>
-            </div>
-            <p className="text-cream-dark max-w-2xl mx-auto">
-              Ammonia-free global and root touch-up services using premium professional brands.
+            <span className="inline-block text-accent font-medium tracking-wide uppercase text-sm mb-4">
+              Our Services
+            </span>
+            <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4">
+              Hair Service Menu
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Explore our complete range of professional hair services
             </p>
           </AnimatedSection>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4 mb-10">
-            {colorBrands.map((brand, index) => (
-              <FadeIn key={brand} delay={index * 0.1}>
-                <div className="bg-charcoal p-4 rounded-xl text-center">
-                  <p className="font-medium text-cream text-sm">{brand}</p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <FadeIn delay={0.2}>
-              <div className="bg-charcoal p-6 rounded-2xl">
-                <h4 className="font-heading font-semibold text-lg mb-3">Highlights</h4>
-                <ul className="space-y-2 text-cream-dark text-sm">
-                  <li>• Streax Highlights (per line)</li>
-                  <li>• Global Highlights (per section)</li>
-                </ul>
-              </div>
-            </FadeIn>
-            <FadeIn delay={0.3}>
-              <div className="bg-charcoal p-6 rounded-2xl">
-                <h4 className="font-heading font-semibold text-lg mb-3">Root Touch-up</h4>
-                <p className="text-cream-dark text-sm">
-                  Root touch-up available at special pricing. Enquire at the salon for personalized recommendations.
-                </p>
-              </div>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-
-      {/* Advanced Treatments */}
-      <section className="py-20 lg:py-28 bg-cream">
-        <div className="container mx-auto px-4 lg:px-8">
-          <AnimatedSection className="mb-12">
-            <div className="flex items-center gap-3 mb-4">
-              <Sparkles className="w-6 h-6 text-accent" />
-              <h2 className="font-heading text-2xl md:text-3xl font-bold">Hair Treatments & Advanced Services</h2>
-            </div>
-            <p className="text-muted-foreground max-w-2xl">
-              Premium treatments for healthier, shinier, and more manageable hair.
-            </p>
-          </AnimatedSection>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {advancedTreatments.map((item, index) => (
-              <FadeIn key={item.name} delay={index * 0.1}>
-                <div className="service-card h-full">
-                  <h4 className="font-heading font-semibold text-lg mb-4">{item.name}</h4>
-                  <ul className="space-y-2">
-                    {item.benefits.map((benefit) => (
-                      <li key={benefit} className="text-muted-foreground text-sm flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 bg-gold rounded-full" />
-                        {benefit}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </FadeIn>
-            ))}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <MenuCard {...oilTreatmentMenu} />
+            <MenuCard {...haircutMenu} />
+            <MenuCard {...colorMenu} />
+            <MenuCard {...treatmentMenu} />
           </div>
         </div>
       </section>
