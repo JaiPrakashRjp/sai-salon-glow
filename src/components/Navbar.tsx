@@ -58,7 +58,7 @@ export const Navbar = () => {
               <motion.img 
                 src={logo} 
                 alt="Sai Salon" 
-                className="h-12 md:h-14 w-auto brightness-0 invert"
+                className="h-12 md:h-14 w-auto"
                 whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.3 }}
               />
