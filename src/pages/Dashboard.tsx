@@ -1,79 +1,186 @@
-import { useState } from 'react';
+
+
+import { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { UserPlus, Search, Calendar, Phone, MessageSquare, User, FileText, X, Check } from 'lucide-react';
+import { UserPlus, Search, User, X, Check } from 'lucide-react';
 import Layout from '@/components/Layout';
-import { AnimatedSection, FadeIn } from '@/components/animations/AnimatedSection';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 
+const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyfV-mim8GdSnmDBzLElCWJzTRq3YyCMuJZuCSICOrzG5xNDhb99o39wDvuDlzrO70/exec'
+
+// ✅ FIXED: Clean DD/MM/YYYY date format display
+const formatDate = (dateString: string): string => {
+  if (!dateString) return '';
+  // If already in DD/MM/YYYY format, return as-is
+  if (dateString.match(/^\d{2}\/\d{2}\/\d{4}$/)) {
+    return dateString;
+  }
+  // Otherwise convert from other formats
+  try {
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) return dateString;
+   
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const year = date.getFullYear();
+    return `${day}/${month}/${year}`;
+  } catch {
+    return dateString;
+  }
+};
+
 interface Customer {
-  id: string;
   name: string;
-  phone: string;
-  whatsapp: string;
   service: string;
-  lastVisit: string;
-  notes: string;
+  whatsapp: string;
+  phone: string;
+  visitedDate: string;
 }
 
 const Dashboard = () => {
   const { toast } = useToast();
   const [activePanel, setActivePanel] = useState<'add' | 'search' | null>(null);
-  const [customers, setCustomers] = useState<Customer[]>([
-    { id: '1', name: 'Priya Sharma', phone: '9876543210', whatsapp: '9876543210', service: 'Bridal Makeup', lastVisit: '2024-01-05', notes: 'Prefers natural look' },
-    { id: '2', name: 'Ananya Reddy', phone: '9123456789', whatsapp: '9123456789', service: 'Hair Colour', lastVisit: '2024-01-10', notes: 'Allergic to ammonia' },
-  ]);
-  const [searchPhone, setSearchPhone] = useState('');
-  const [searchResult, setSearchResult] = useState<Customer | null>(null);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [searchResult, setSearchResult] = useState<Customer[] | null>(null);
   const [searchError, setSearchError] = useState('');
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     whatsapp: '',
     service: '',
-    specificService: '',
     lastVisit: '',
-    notes: '',
   });
+  const [loading, setLoading] = useState(false);
 
-  const handleAddCustomer = (e: React.FormEvent) => {
+  const addCustomerToSheet = useCallback(async (formData: any) => {
+    setLoading(true);
+    try {
+      const formDataToSend = new FormData();
+      formDataToSend.append('action', 'addCustomer');
+      formDataToSend.append('name', formData.name);
+      formDataToSend.append('service', formData.service);
+      formDataToSend.append('whatsapp', formData.whatsapp || formData.phone);
+      formDataToSend.append('phone', formData.phone);
+      formDataToSend.append('lastVisit', formData.lastVisit);
+
+      const response = await fetch(WEB_APP_URL, { method: 'POST', body: formDataToSend });
+      const result = await response.text();
+      const data = JSON.parse(result);
+     
+      if (data.success) {
+        toast({
+          title: "✅ Customer Saved!",
+          description: `${formData.name} added successfully!`
+        });
+        return true;
+      } else {
+        throw new Error(data.error || 'Save failed');
+      }
+    } catch (error: any) {
+      toast({
+        title: "❌ Save Failed",
+        description: error.message || "Please try again",
+        variant: "destructive"
+      });
+      console.error('Save error:', error);
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  }, [toast]);
+
+  const searchCustomerInSheet = useCallback(async (searchTerm: string) => {
+    setLoading(true);
+    setSearchError('');
+    try {
+      const formDataToSend = new FormData();
+      formDataToSend.append('action', 'searchCustomer');
+      formDataToSend.append('searchTerm', searchTerm);
+
+      const response = await fetch(WEB_APP_URL, { method: 'POST', body: formDataToSend });
+      const result = await response.text();
+      const data = JSON.parse(result);
+     
+      if (data.success && data.customers?.length > 0) {
+        // ✅ Data is already sorted by Google Apps Script (newest first)
+        // No need to sort again in frontend
+        setSearchResult(data.customers);
+        setSearchError('');
+        toast({
+          title: `✅ Found ${data.customers.length} visit(s)!`,
+          description: "Showing most recent visits first"
+        });
+      } else {
+        setSearchResult(null);
+        setSearchError('No customer found with that search term');
+        toast({
+          title: "No Results",
+          description: "No customer found with that search term",
+          variant: "destructive"
+        });
+      }
+    } catch (error) {
+      setSearchResult(null);
+      setSearchError('Search failed. Please try again.');
+      toast({
+        title: "❌ Search Failed",
+        description: "Please try again",
+        variant: "destructive"
+      });
+      console.error('Search error:', error);
+    } finally {
+      setLoading(false);
+    }
+  }, [toast]);
+
+  const handleAddCustomer = async (e: React.FormEvent) => {
     e.preventDefault();
-    const newCustomer: Customer = {
-      id: Date.now().toString(),
-      name: formData.name,
-      phone: formData.phone,
-      whatsapp: formData.whatsapp || formData.phone,
-      service: formData.service + (formData.specificService ? ` - ${formData.specificService}` : ''),
-      lastVisit: formData.lastVisit,
-      notes: formData.notes,
-    };
-    setCustomers([...customers, newCustomer]);
-    toast({
-      title: "Customer Added!",
-      description: `${formData.name} has been added successfully.`,
-    });
-    setFormData({ name: '', phone: '', whatsapp: '', service: '', specificService: '', lastVisit: '', notes: '' });
-    setActivePanel(null);
+    if (!formData.name || !formData.phone || !formData.service) {
+      toast({
+        title: "❌ Error",
+        description: "Name, phone & service are required!",
+        variant: "destructive"
+      });
+      return;
+    }
+   
+    const success = await addCustomerToSheet(formData);
+    if (success) {
+      setFormData({ name: '', phone: '', whatsapp: '', service: '', lastVisit: '' });
+      setActivePanel(null);
+    }
   };
 
-  const handleSearch = (e: React.FormEvent) => {
+  const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
-    const found = customers.find(c => c.phone === searchPhone || c.whatsapp === searchPhone);
-    if (found) {
-      setSearchResult(found);
-      setSearchError('');
+    if (searchTerm.trim()) {
+      await searchCustomerInSheet(searchTerm);
     } else {
-      setSearchResult(null);
-      setSearchError('Customer not found. Try another number or add a new customer.');
+      toast({
+        title: "⚠️ Empty Search",
+        description: "Please enter a name, phone or WhatsApp number",
+        variant: "destructive"
+      });
     }
+  };
+
+  const handleCloseSearch = () => {
+    setActivePanel(null);
+    setSearchResult(null);
+    setSearchError('');
+    setSearchTerm('');
+  };
+
+  const handleCloseAdd = () => {
+    setActivePanel(null);
+    setFormData({ name: '', phone: '', whatsapp: '', service: '', lastVisit: '' });
   };
 
   return (
     <Layout>
-      {/* Hero */}
+      {/* Hero Section */}
       <section className="pt-32 pb-16 lg:pt-40 lg:pb-24 bg-primary text-primary-foreground">
         <div className="container mx-auto px-4 lg:px-8">
           <motion.div
@@ -82,25 +189,26 @@ const Dashboard = () => {
             transition={{ duration: 0.8 }}
             className="text-center"
           >
-            <span className="inline-block px-4 py-2 bg-accent/20 text-accent rounded-full text-sm font-medium tracking-wide mb-6">
-              Internal Tool
-            </span>
             <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
               Salon Dashboard
             </h1>
-            <p className="text-cream-dark text-lg max-w-xl mx-auto">
-              Manage customer records and track visits efficiently.
+            <p className="text-lg md:text-xl opacity-90">
+              Manage your customers efficiently
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Main Actions */}
+      {/* Main Dashboard Section */}
       <section className="py-20 lg:py-28 bg-cream">
         <div className="container mx-auto px-4 lg:px-8">
+         
+          {/* ============= MAIN MENU (Add / Search Buttons) ============= */}
           {!activePanel && (
-            <AnimatedSection className="max-w-2xl mx-auto">
+            <div className="max-w-2xl mx-auto">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+               
+                {/* Add Customer Button */}
                 <motion.button
                   onClick={() => setActivePanel('add')}
                   whileHover={{ scale: 1.03 }}
@@ -110,10 +218,11 @@ const Dashboard = () => {
                   <div className="w-20 h-20 bg-accent/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-accent group-hover:scale-110 transition-all duration-300">
                     <UserPlus className="w-10 h-10 text-accent group-hover:text-accent-foreground" />
                   </div>
-                  <h3 className="font-heading font-bold text-xl mb-2">Add New Customer</h3>
-                  <p className="text-muted-foreground text-sm">Register a new client</p>
+                  <h3 className="font-heading font-bold text-xl mb-2">Add Customer</h3>
+                  <p className="text-sm text-muted-foreground">Add new customer visit</p>
                 </motion.button>
 
+                {/* Search Customer Button */}
                 <motion.button
                   onClick={() => setActivePanel('search')}
                   whileHover={{ scale: 1.03 }}
@@ -124,13 +233,14 @@ const Dashboard = () => {
                     <Search className="w-10 h-10 text-gold group-hover:text-primary" />
                   </div>
                   <h3 className="font-heading font-bold text-xl mb-2">Search Customer</h3>
-                  <p className="text-muted-foreground text-sm">Find existing records</p>
+                  <p className="text-sm text-muted-foreground">Find visit history</p>
                 </motion.button>
+               
               </div>
-            </AnimatedSection>
+            </div>
           )}
 
-          {/* Add Customer Panel */}
+          {/* ============= ADD CUSTOMER FORM ============= */}
           <AnimatePresence>
             {activePanel === 'add' && (
               <motion.div
@@ -139,215 +249,269 @@ const Dashboard = () => {
                 exit={{ opacity: 0, y: 20 }}
                 className="max-w-2xl mx-auto"
               >
-                <div className="service-card">
+                <div className="service-card p-8">
+                 
+                  {/* Form Header */}
                   <div className="flex items-center justify-between mb-8">
                     <h3 className="font-heading text-2xl font-bold">Add New Customer</h3>
-                    <button 
-                      onClick={() => setActivePanel(null)}
+                    <button
+                      onClick={handleCloseAdd}
                       className="p-2 hover:bg-muted rounded-lg transition-colors"
+                      type="button"
                     >
                       <X className="w-5 h-5" />
                     </button>
                   </div>
-                  
+                 
+                  {/* Add Customer Form */}
                   <form onSubmit={handleAddCustomer} className="space-y-5">
+                   
+                    {/* Full Name */}
                     <div>
-                      <label className="block text-sm font-medium mb-2">Full Name *</label>
-                      <Input 
+                      <label className="block text-sm font-medium mb-2">
+                        Full Name <span className="text-red-500">*</span>
+                      </label>
+                      <Input
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         required
                         className="h-12"
-                        placeholder="Enter customer name"
+                        placeholder="Priya Sharma"
+                        disabled={loading}
                       />
                     </div>
-
+                   
+                    {/* Phone & WhatsApp */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-medium mb-2">Contact Number *</label>
-                        <Input 
+                        <label className="block text-sm font-medium mb-2">
+                          Phone Number <span className="text-red-500">*</span>
+                        </label>
+                        <Input
                           type="tel"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           required
                           className="h-12"
-                          placeholder="10-digit mobile"
+                          placeholder="9876543210"
+                          disabled={loading}
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium mb-2">WhatsApp Number</label>
-                        <Input 
+                        <label className="block text-sm font-medium mb-2">
+                          WhatsApp Number
+                        </label>
+                        <Input
                           type="tel"
                           value={formData.whatsapp}
                           onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
                           className="h-12"
-                          placeholder="Same as contact if empty"
+                          placeholder="8123572272"
+                          disabled={loading}
                         />
                       </div>
                     </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-sm font-medium mb-2">Service Category</label>
-                        <Select onValueChange={(value) => setFormData({ ...formData, service: value })}>
-                          <SelectTrigger className="h-12">
-                            <SelectValue placeholder="Select service" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="Hair">Hair</SelectItem>
-                            <SelectItem value="Skin">Skin</SelectItem>
-                            <SelectItem value="Makeup">Makeup</SelectItem>
-                            <SelectItem value="Combination">Combination</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium mb-2">Specific Service</label>
-                        <Input 
-                          value={formData.specificService}
-                          onChange={(e) => setFormData({ ...formData, specificService: e.target.value })}
-                          className="h-12"
-                          placeholder="e.g., Keratin Treatment"
-                        />
-                      </div>
-                    </div>
-
+                   
+                    {/* Service */}
                     <div>
-                      <label className="block text-sm font-medium mb-2">Last Visited Date</label>
-                      <Input 
+                      <label className="block text-sm font-medium mb-2">
+                        Service <span className="text-red-500">*</span>
+                      </label>
+                      <Input
+                        value={formData.service}
+                        onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+                        required
+                        className="h-12"
+                        placeholder="Haircut, Keratin Treatment, Facial..."
+                        disabled={loading}
+                      />
+                    </div>
+                   
+                    {/* Visited Date */}
+                    <div>
+                      <label className="block text-sm font-medium mb-2">
+                        Visited Date
+                      </label>
+                      <Input
                         type="date"
                         value={formData.lastVisit}
                         onChange={(e) => setFormData({ ...formData, lastVisit: e.target.value })}
                         className="h-12"
+                        disabled={loading}
                       />
+                      <p className="text-xs text-muted-foreground mt-1">
+                        Leave empty for today's date
+                      </p>
                     </div>
-
-                    <div>
-                      <label className="block text-sm font-medium mb-2">Notes</label>
-                      <Textarea 
-                        value={formData.notes}
-                        onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                        placeholder="Preferences, allergies, stylist choice..."
-                        rows={3}
-                      />
-                    </div>
-
-                    <div className="flex gap-4">
-                      <Button type="submit" className="flex-1 h-12 btn-hero">
-                        <Check className="w-4 h-4 mr-2" />
-                        Add Customer
-                      </Button>
-                      <Button 
-                        type="button" 
-                        variant="outline" 
-                        onClick={() => setFormData({ name: '', phone: '', whatsapp: '', service: '', specificService: '', lastVisit: '', notes: '' })}
-                        className="h-12"
+                   
+                    {/* Form Buttons */}
+                    <div className="flex gap-4 pt-4">
+                      <Button
+                        type="submit"
+                        className="flex-1 h-12 btn-hero"
+                        disabled={loading}
                       >
-                        Clear Form
+                        {loading ? (
+                          <>
+                            <span className="animate-spin mr-2">⏳</span>
+                            Saving...
+                          </>
+                        ) : (
+                          <>
+                            <Check className="w-4 h-4 mr-2" />
+                            Save Customer
+                          </>
+                        )}
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => setFormData({ name: '', phone: '', whatsapp: '', service: '', lastVisit: '' })}
+                        className="h-12 px-6"
+                        disabled={loading}
+                      >
+                        Clear
                       </Button>
                     </div>
+                   
                   </form>
                 </div>
               </motion.div>
             )}
           </AnimatePresence>
 
-          {/* Search Panel */}
+          {/* ============= SEARCH CUSTOMER SECTION ============= */}
           <AnimatePresence>
             {activePanel === 'search' && (
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 20 }}
-                className="max-w-2xl mx-auto"
+                className="max-w-4xl mx-auto"
               >
-                <div className="service-card mb-6">
+               
+                {/* Search Box */}
+                <div className="service-card p-8 mb-8">
                   <div className="flex items-center justify-between mb-8">
                     <h3 className="font-heading text-2xl font-bold">Search Customer</h3>
-                    <button 
-                      onClick={() => { setActivePanel(null); setSearchResult(null); setSearchError(''); }}
+                    <button
+                      onClick={handleCloseSearch}
                       className="p-2 hover:bg-muted rounded-lg transition-colors"
+                      type="button"
                     >
                       <X className="w-5 h-5" />
                     </button>
                   </div>
-
+                 
                   <form onSubmit={handleSearch} className="flex gap-4">
-                    <Input 
-                      type="tel"
-                      value={searchPhone}
-                      onChange={(e) => setSearchPhone(e.target.value)}
-                      placeholder="Enter contact number"
+                    <Input
+                      type="text"
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                      placeholder="Search by name, phone or WhatsApp..."
                       className="h-12 flex-1"
+                      disabled={loading}
                     />
-                    <Button type="submit" className="h-12 btn-hero">
-                      <Search className="w-4 h-4 mr-2" />
-                      Search
+                    <Button
+                      type="submit"
+                      className="h-12 btn-hero px-8"
+                      disabled={loading}
+                    >
+                      {loading ? (
+                        <>
+                          <span className="animate-spin mr-2">⏳</span>
+                          Searching...
+                        </>
+                      ) : (
+                        <>
+                          <Search className="w-4 h-4 mr-2" />
+                          Search
+                        </>
+                      )}
                     </Button>
                   </form>
                 </div>
 
-                {/* Search Result */}
-                {searchResult && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="service-card"
-                  >
-                    <h4 className="font-heading font-bold text-xl mb-6 flex items-center gap-2">
-                      <User className="w-5 h-5 text-accent" />
-                      Customer Details
-                    </h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                      <div>
-                        <p className="text-sm text-muted-foreground mb-1">Full Name</p>
-                        <p className="font-medium">{searchResult.name}</p>
-                      </div>
-                      <div>
-                        <p className="text-sm text-muted-foreground mb-1">Service(s)</p>
-                        <p className="font-medium">{searchResult.service}</p>
-                      </div>
-                      <div>
-                        <p className="text-sm text-muted-foreground mb-1">Contact Number</p>
-                        <p className="font-medium flex items-center gap-2">
-                          <Phone className="w-4 h-4 text-accent" />
-                          {searchResult.phone}
-                        </p>
-                      </div>
-                      <div>
-                        <p className="text-sm text-muted-foreground mb-1">WhatsApp</p>
-                        <p className="font-medium flex items-center gap-2">
-                          <MessageSquare className="w-4 h-4 text-green-600" />
-                          {searchResult.whatsapp}
-                        </p>
-                      </div>
-                      <div>
-                        <p className="text-sm text-muted-foreground mb-1">Last Visited</p>
-                        <p className="font-medium flex items-center gap-2">
-                          <Calendar className="w-4 h-4 text-accent" />
-                          {searchResult.lastVisit}
-                        </p>
-                      </div>
-                      <div>
-                        <p className="text-sm text-muted-foreground mb-1">Notes</p>
-                        <p className="font-medium flex items-start gap-2">
-                          <FileText className="w-4 h-4 text-accent mt-0.5" />
-                          {searchResult.notes || 'No notes'}
-                        </p>
-                      </div>
+                {/* ============= SEARCH RESULTS ============= */}
+                {searchResult && searchResult.length > 0 && (
+                  <div className="space-y-4">
+                    <div className="text-center mb-6">
+                      <p className="text-sm text-muted-foreground">
+                        Found <span className="font-bold text-accent">{searchResult.length}</span> visit(s) •
+                        <span className="ml-1">Most recent visit first</span>
+                      </p>
                     </div>
-                  </motion.div>
+                   
+                    {searchResult.map((customer, index) => (
+                      <motion.div
+                        key={`${customer.phone}-${customer.visitedDate}-${index}`}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: index * 0.05 }}
+                        className="service-card p-6 hover:shadow-xl transition-all border border-border"
+                      >
+                       
+                        {/* Customer Name Header */}
+                        <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4 gap-2">
+                          <h5 className="font-heading font-bold text-xl flex items-center gap-3">
+                            <User className="w-6 h-6 text-accent" />
+                            {customer.name}
+                          </h5>
+                          {/* Visit Badge */}
+                        
+                        </div>
+                       
+                        {/* Customer Details Grid */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                         
+                          <div className="flex items-center gap-2">
+                            <span className="text-muted-foreground w-24 font-medium">Service:</span>
+                            <span className="font-semibold">{customer.service}</span>
+                          </div>
+                         
+                          <div className="flex items-center gap-2">
+                            <span className="text-muted-foreground w-24 font-medium">Phone:</span>
+                            <span className="font-semibold">{customer.phone}</span>
+                          </div>
+                         
+                          <div className="flex items-center gap-2">
+                            <span className="text-muted-foreground w-24 font-medium">WhatsApp:</span>
+                            <span className="font-semibold">{customer.whatsapp}</span>
+                          </div>
+                         
+                          <div className="flex items-center gap-2">
+                            <span className="text-muted-foreground w-24 font-medium">Visited:</span>
+                            <span className="font-bold text-accent text-base">
+                              {formatDate(customer.visitedDate)}
+                            </span>
+                          </div>
+                         
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
                 )}
 
-                {searchError && (
+                {/* ============= NO RESULTS / ERROR ============= */}
+                {searchError && !searchResult && (
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="service-card bg-muted text-center"
+                    className="service-card p-8 bg-muted text-center"
                   >
-                    <p className="text-muted-foreground">{searchError}</p>
-                    <Button 
-                      onClick={() => { setActivePanel('add'); setSearchError(''); }}
+                    <div className="mb-4">
+                      <User className="w-16 h-16 mx-auto text-muted-foreground opacity-50 mb-4" />
+                      <p className="text-lg font-semibold mb-2">No Customer Found</p>
+                      <p className="text-sm text-muted-foreground">
+                        No customer found with "{searchTerm}"
+                      </p>
+                    </div>
+                    <Button
+                      onClick={() => {
+                        setActivePanel('add');
+                        setSearchError('');
+                        setSearchTerm('');
+                      }}
                       className="mt-4 btn-gold"
                     >
                       <UserPlus className="w-4 h-4 mr-2" />
@@ -355,40 +519,11 @@ const Dashboard = () => {
                     </Button>
                   </motion.div>
                 )}
+               
               </motion.div>
             )}
           </AnimatePresence>
-
-          {/* Customer List */}
-          {activePanel === 'search' && (
-            <FadeIn delay={0.2}>
-              <div className="max-w-4xl mx-auto mt-12">
-                <h4 className="font-heading font-bold text-lg mb-6">All Customers ({customers.length})</h4>
-                <div className="overflow-x-auto">
-                  <table className="w-full">
-                    <thead>
-                      <tr className="border-b border-border">
-                        <th className="text-left py-3 px-4 font-medium text-sm">Name</th>
-                        <th className="text-left py-3 px-4 font-medium text-sm">Phone</th>
-                        <th className="text-left py-3 px-4 font-medium text-sm">Service</th>
-                        <th className="text-left py-3 px-4 font-medium text-sm">Last Visit</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {customers.map((customer) => (
-                        <tr key={customer.id} className="border-b border-border hover:bg-muted/50 transition-colors">
-                          <td className="py-3 px-4">{customer.name}</td>
-                          <td className="py-3 px-4">{customer.phone}</td>
-                          <td className="py-3 px-4">{customer.service}</td>
-                          <td className="py-3 px-4">{customer.lastVisit}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </FadeIn>
-          )}
+         
         </div>
       </section>
     </Layout>
