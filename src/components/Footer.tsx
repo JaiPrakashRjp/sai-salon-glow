@@ -36,17 +36,17 @@ const Footer = () => {
               Redefining Hair, Skin & Makeup in Bangalore. Experience luxury beauty services with personalized care.
             </p>
             <div className="flex gap-4">
-              <a 
-                href="https://www.instagram.com/makeover_with_sai" 
-                target="_blank" 
+              <a
+                href="https://www.instagram.com/makeover_with_sai"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="p-2.5 bg-cream/10 rounded-full hover:bg-accent transition-colors duration-300"
               >
                 <Instagram className="w-5 h-5" />
               </a>
-              <a 
-                href="https://www.facebook.com/SaiKarthee" 
-                target="_blank" 
+              <a
+                href="https://www.facebook.com/share/1FdNqvkSfM/?mibextid=wwXIfr"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="p-2.5 bg-cream/10 rounded-full hover:bg-accent transition-colors duration-300"
               >
@@ -66,7 +66,7 @@ const Footer = () => {
             <ul className="space-y-3">
               {footerLinks.services.map((link) => (
                 <li key={link.name}>
-                  <Link 
+                  <Link
                     to={link.path}
                     className="text-cream-dark hover:text-accent transition-colors text-sm"
                   >
@@ -88,7 +88,7 @@ const Footer = () => {
             <ul className="space-y-3">
               {footerLinks.company.map((link) => (
                 <li key={link.name}>
-                  <Link 
+                  <Link
                     to={link.path}
                     className="text-cream-dark hover:text-accent transition-colors text-sm"
                   >
@@ -109,8 +109,8 @@ const Footer = () => {
             <h4 className="font-heading font-semibold text-lg mb-6">Contact</h4>
             <ul className="space-y-4">
               <li>
-                <a 
-                  href="tel:08035534990" 
+                <a
+                  href="tel:08035534990"
                   className="flex items-center gap-3 text-cream-dark hover:text-accent transition-colors text-sm"
                 >
                   <Phone className="w-4 h-4" />
@@ -118,9 +118,9 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a 
-                  href="https://wa.me/918123572272" 
-                  target="_blank" 
+                <a
+                  href="https://wa.me/918123572272"
+                  target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 text-cream-dark hover:text-accent transition-colors text-sm"
                 >

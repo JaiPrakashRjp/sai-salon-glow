@@ -75,9 +75,9 @@ const Contact = () => {
               <div className="service-card">
                 <h4 className="font-heading font-semibold text-lg mb-6">Follow Us</h4>
                 <div className="space-y-4">
-                  <a 
-                    href="https://www.instagram.com/makeover_with_sai" 
-                    target="_blank" 
+                  <a
+                    href="https://www.instagram.com/makeover_with_sai"
+                    target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-4 text-muted-foreground hover:text-accent transition-colors group"
                   >
@@ -86,9 +86,9 @@ const Contact = () => {
                     </div>
                     <span className="font-medium">@makeover_with_sai</span>
                   </a>
-                  <a 
-                    href="https://www.instagram.com/saree_drapist_manjula" 
-                    target="_blank" 
+                  <a
+                    href="https://www.instagram.com/saree_drapist_manjula"
+                    target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-4 text-muted-foreground hover:text-accent transition-colors group"
                   >
@@ -97,9 +97,9 @@ const Contact = () => {
                     </div>
                     <span className="font-medium">@saree_drapist_manjula</span>
                   </a>
-                  <a 
-                    href="https://www.facebook.com/SaiKarthee" 
-                    target="_blank" 
+                  <a
+                    href="https://www.facebook.com/share/1FdNqvkSfM/?mibextid=wwXIfr"
+                    target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-4 text-muted-foreground hover:text-accent transition-colors group"
                   >
@@ -115,7 +115,7 @@ const Contact = () => {
             {/* Map */}
             <FadeIn delay={0.2}>
               <div className="service-card overflow-hidden p-0">
-                <iframe 
+                <iframe
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d248849.84916296514!2d77.49085452890918!3d12.954517009617468!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru%2C%20Karnataka%2C%20India!5e0!3m2!1sen!2sus!4v1699999999999!5m2!1sen!2sus"
                   width="100%"
                   height="300"
@@ -139,9 +139,9 @@ const Contact = () => {
               <Phone className="w-5 h-5" />
               Call Now
             </a>
-            <a 
-              href="https://wa.me/918123572272" 
-              target="_blank" 
+            <a
+              href="https://wa.me/918123572272"
+              target="_blank"
               rel="noopener noreferrer"
               className="btn-gold"
             >

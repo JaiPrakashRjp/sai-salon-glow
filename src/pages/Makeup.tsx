@@ -59,7 +59,7 @@ const Makeup = () => {
         title: 'Complete Makeovers',
         icon: <Camera className="w-5 h-5" />,
         items: [
-          { name: 'Complete Makeover - Basic', description: 'Hair styling + makeup for a refreshed look' },
+          { name: 'Complete Makeover - Standard', description: 'Hair styling + makeup for a refreshed look' },
           { name: 'Complete Makeover - Premium', description: 'Skin prep + hair styling + professional makeup' },
           { name: 'Complete Makeover - Luxury', description: 'Full transformation with all premium services' },
         ],
