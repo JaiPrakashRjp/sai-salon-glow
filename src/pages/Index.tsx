@@ -1,14 +1,57 @@
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Scissors, Sparkles, Heart, ChevronDown, Star, Phone } from 'lucide-react';
+import { ArrowRight, Scissors, Sparkles, Heart, ChevronDown, Star, Phone, ChevronLeft, ChevronRight } from 'lucide-react';
 import Layout from '@/components/Layout';
 import { AnimatedSection, FadeIn, ScaleIn, ParallaxImage } from '@/components/animations/AnimatedSection';
+import { fetchApprovedTestimonials, type Testimonial } from '@/utils/testimonial-utils';
 import heroImage from '@/assets/hero-salon.jpg';
 import hairImage from '@/assets/service-hair.jpg';
 import skinImage from '@/assets/service-skin.jpg';
 import makeupImage from '@/assets/service-makeup.jpg';
 
 const Index = () => {
+  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
+  const [loadingTestimonials, setLoadingTestimonials] = useState(true);
+  const [currentTestimonialIndex, setCurrentTestimonialIndex] = useState(0);
+
+  // Fetch testimonials on mount
+  useEffect(() => {
+    const loadTestimonials = async () => {
+      setLoadingTestimonials(true);
+      const data = await fetchApprovedTestimonials();
+      setTestimonials(data);
+      setLoadingTestimonials(false);
+    };
+
+    loadTestimonials();
+  }, []);
+
+  // Auto-advance testimonials slider
+  useEffect(() => {
+    if (testimonials.length <= 1) return;
+
+    const interval = setInterval(() => {
+      setCurrentTestimonialIndex((prev) =>
+        prev === testimonials.length - 1 ? 0 : prev + 1
+      );
+    }, 5000); // Change every 5 seconds
+
+    return () => clearInterval(interval);
+  }, [testimonials.length]);
+
+  const nextTestimonial = () => {
+    setCurrentTestimonialIndex((prev) =>
+      prev === testimonials.length - 1 ? 0 : prev + 1
+    );
+  };
+
+  const prevTestimonial = () => {
+    setCurrentTestimonialIndex((prev) =>
+      prev === 0 ? testimonials.length - 1 : prev - 1
+    );
+  };
+
   const services = [
     {
       title: 'Hair',
@@ -40,11 +83,7 @@ const Index = () => {
     { title: 'Hygienic Environment', description: 'Sanitized tools and clean spaces for your safety and comfort.' },
   ];
 
-  const testimonials = [
-    { name: 'Priya M.', text: 'The bridal makeup was absolutely stunning! Everyone complimented my look. Thank you Sai Salon!', rating: 5 },
-    { name: 'Ananya R.', text: 'Best hair spa experience ever. My hair has never felt so soft and healthy. Highly recommend!', rating: 5 },
-    { name: 'Kavitha S.', text: 'The team is so professional and friendly. I always leave feeling beautiful and confident.', rating: 5 },
-  ];
+
 
   return (
     <Layout>
@@ -52,9 +91,9 @@ const Index = () => {
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         {/* Background Image with Overlay */}
         <div className="absolute inset-0">
-          <img 
-            src={heroImage} 
-            alt="Sai Salon Interior" 
+          <img
+            src={heroImage}
+            alt="Sai Salon Interior"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary/60 to-primary/90" />
@@ -115,7 +154,7 @@ const Index = () => {
           transition={{ delay: 1.2, duration: 0.8 }}
           className="absolute bottom-8 left-1/2 -translate-x-1/2"
         >
-          <motion.div 
+          <motion.div
             animate={{ y: [0, 10, 0] }}
             transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
             className="flex flex-col items-center text-cream-dark"
@@ -144,17 +183,17 @@ const Index = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {services.map((service, index) => (
               <FadeIn key={service.title} delay={index * 0.2}>
-                <Link 
+                <Link
                   to={service.link}
                   className="group block relative overflow-hidden rounded-3xl aspect-[3/4] shadow-luxury-lg"
                 >
-                  <img 
-                    src={service.image} 
+                  <img
+                    src={service.image}
                     alt={service.title}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/40 to-transparent" />
-                  
+
                   <div className="absolute inset-0 flex flex-col justify-end p-8">
                     <div className="flex items-center gap-3 mb-4">
                       <div className="p-2.5 bg-accent rounded-full">
@@ -211,9 +250,9 @@ const Index = () => {
 
             <ScaleIn delay={0.3}>
               <div className="relative">
-                <ParallaxImage 
-                  src={hairImage} 
-                  alt="Salon Experience" 
+                <ParallaxImage
+                  src={hairImage}
+                  alt="Salon Experience"
                   className="rounded-3xl aspect-[4/5]"
                 />
                 <div className="absolute -bottom-8 -left-8 bg-card p-6 rounded-2xl shadow-luxury-lg max-w-[260px]">
@@ -244,21 +283,94 @@ const Index = () => {
             </h2>
           </AnimatedSection>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((item, index) => (
-              <FadeIn key={item.name} delay={index * 0.2}>
-                <div className="bg-charcoal p-8 rounded-3xl">
-                  <div className="flex items-center gap-1 mb-4">
-                    {[...Array(item.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-gold text-gold" />
+          {loadingTestimonials ? (
+            <div className="text-center">
+              <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-gold"></div>
+              <p className="mt-4 text-cream-dark">Loading testimonials...</p>
+            </div>
+          ) : testimonials.length === 0 ? (
+            <div className="text-center max-w-2xl mx-auto">
+              <p className="text-cream-dark text-lg mb-6">
+                Be the first to share your experience with us!
+              </p>
+              <Link to="/submit-testimonial" className="btn-gold inline-flex items-center gap-2">
+                Write a Review
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          ) : (
+            <div className="relative max-w-4xl mx-auto">
+              {/* Testimonial Slider */}
+              <div className="overflow-hidden">
+                <motion.div
+                  key={currentTestimonialIndex}
+                  initial={{ opacity: 0, x: 100 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -100 }}
+                  transition={{ duration: 0.5 }}
+                  className="bg-charcoal p-8 lg:p-12 rounded-3xl"
+                >
+                  <div className="flex items-center gap-1 mb-6 justify-center">
+                    {[...Array(testimonials[currentTestimonialIndex].rating)].map((_, i) => (
+                      <Star key={i} className="w-6 h-6 fill-gold text-gold" />
                     ))}
                   </div>
-                  <p className="text-cream-dark mb-6 italic">"{item.text}"</p>
-                  <p className="font-heading font-semibold text-cream">{item.name}</p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
+                  <p className="text-cream-dark text-lg lg:text-xl mb-8 italic text-center">
+                    "{testimonials[currentTestimonialIndex].text}"
+                  </p>
+                  <p className="font-heading font-semibold text-cream text-xl text-center">
+                    {testimonials[currentTestimonialIndex].name}
+                  </p>
+                </motion.div>
+              </div>
+
+              {/* Navigation Controls */}
+              {testimonials.length > 1 && (
+                <>
+                  <button
+                    onClick={prevTestimonial}
+                    className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 lg:-translate-x-12 bg-gold hover:bg-gold/90 text-primary p-3 rounded-full transition-all shadow-lg"
+                    aria-label="Previous testimonial"
+                  >
+                    <ChevronLeft className="w-6 h-6" />
+                  </button>
+                  <button
+                    onClick={nextTestimonial}
+                    className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 lg:translate-x-12 bg-gold hover:bg-gold/90 text-primary p-3 rounded-full transition-all shadow-lg"
+                    aria-label="Next testimonial"
+                  >
+                    <ChevronRight className="w-6 h-6" />
+                  </button>
+
+                  {/* Dots Indicator */}
+                  <div className="flex items-center justify-center gap-2 mt-8">
+                    {testimonials.map((_, index) => (
+                      <button
+                        key={index}
+                        onClick={() => setCurrentTestimonialIndex(index)}
+                        className={`w-2 h-2 rounded-full transition-all ${index === currentTestimonialIndex
+                            ? 'bg-gold w-8'
+                            : 'bg-cream-dark/50 hover:bg-cream-dark'
+                          }`}
+                        aria-label={`Go to testimonial ${index + 1}`}
+                      />
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {/* Write a Review Link */}
+              <div className="text-center mt-12">
+                <Link
+                  to="/submit-testimonial"
+                  className="inline-flex items-center gap-2 text-gold hover:text-gold/80 font-medium transition-colors"
+                >
+                  Share your experience
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -273,16 +385,16 @@ const Index = () => {
               Book your appointment today and experience the Sai Salon difference.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
-                href="tel:08035534990" 
+              <a
+                href="tel:08035534990"
                 className="btn-hero"
               >
                 <Phone className="w-5 h-5" />
                 Call Now
               </a>
-              <a 
-                href="https://wa.me/918123572272" 
-                target="_blank" 
+              <a
+                href="https://wa.me/918123572272"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="btn-gold"
               >

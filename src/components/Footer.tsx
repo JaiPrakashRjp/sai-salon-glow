@@ -96,6 +96,14 @@ const Footer = () => {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  to="/submit-testimonial"
+                  className="text-cream-dark hover:text-accent transition-colors text-sm"
+                >
+                  Write a Review
+                </Link>
+              </li>
             </ul>
           </motion.div>
 

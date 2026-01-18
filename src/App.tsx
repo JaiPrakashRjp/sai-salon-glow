@@ -12,6 +12,7 @@ import Resources from "./pages/Resources";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Dashboard from "./pages/Dashboard";
+import SubmitTestimonial from "./pages/SubmitTestimonial";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -32,6 +33,7 @@ const App = () => (
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/salon-dashboard" element={<Dashboard />} />
+          <Route path="/submit-testimonial" element={<SubmitTestimonial />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
