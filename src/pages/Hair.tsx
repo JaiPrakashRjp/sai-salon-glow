@@ -164,8 +164,8 @@ const Hair = () => {
           </AnimatedSection>
 
           <div className="flex flex-col gap-8 max-w-3xl mx-auto">
-            <MenuCard {...oilTreatmentMenu} />
             <MenuCard {...haircutMenu} />
+            <MenuCard {...oilTreatmentMenu} />
             <MenuCard {...colorMenu} />
             <MenuCard {...treatmentMenu} />
           </div>
