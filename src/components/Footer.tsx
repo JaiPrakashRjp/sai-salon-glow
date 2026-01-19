@@ -152,9 +152,7 @@ const Footer = () => {
             <p className="text-cream-dark text-sm">
               © {currentYear} Sai Salon. All rights reserved.
             </p>
-            <p className="text-cream-dark text-sm">
-              Crafted with ❤️ in Bangalore
-            </p>
+
           </div>
         </div>
       </div>
