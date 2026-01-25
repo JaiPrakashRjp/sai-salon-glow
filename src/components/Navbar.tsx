@@ -6,8 +6,8 @@ import logo from '@/assets/sai-salon-logo.png';
 
 const navLinks = [
   { name: 'Home', path: '/' },
-  { 
-    name: 'Services', 
+  {
+    name: 'Services',
     path: '#',
     dropdown: [
       { name: 'Hair', path: '/hair' },
@@ -45,19 +45,18 @@ export const Navbar = () => {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isScrolled 
-            ? 'bg-primary/95 backdrop-blur-md shadow-luxury-dark py-3' 
-            : 'bg-transparent py-5'
-        }`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled
+          ? 'bg-primary/95 backdrop-blur-md shadow-luxury-dark py-3'
+          : 'bg-transparent py-5'
+          }`}
       >
         <div className="container mx-auto px-4 lg:px-8">
           <div className="flex items-center justify-between">
             {/* Logo */}
             <Link to="/" className="relative z-10">
-              <motion.img 
-                src={logo} 
-                alt="Sai Salon" 
+              <motion.img
+                src={logo}
+                alt="Sai Salon"
                 className="h-12 md:h-14 w-auto"
                 whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.3 }}
@@ -67,7 +66,7 @@ export const Navbar = () => {
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center gap-8">
               {navLinks.map((link) => (
-                <div 
+                <div
                   key={link.name}
                   className="relative"
                   onMouseEnter={() => link.dropdown && setActiveDropdown(link.name)}
@@ -79,18 +78,17 @@ export const Navbar = () => {
                       <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${activeDropdown === link.name ? 'rotate-180' : ''}`} />
                     </button>
                   ) : (
-                    <Link 
+                    <Link
                       to={link.path}
-                      className={`text-sm font-medium tracking-wide transition-colors link-underline ${
-                        location.pathname === link.path 
-                          ? 'text-cream' 
-                          : 'text-cream-dark hover:text-cream'
-                      }`}
+                      className={`text-sm font-medium tracking-wide transition-colors link-underline ${location.pathname === link.path
+                        ? 'text-cream'
+                        : 'text-cream-dark hover:text-cream'
+                        }`}
                     >
                       {link.name}
                     </Link>
                   )}
-                  
+
                   {/* Dropdown */}
                   <AnimatePresence>
                     {link.dropdown && activeDropdown === link.name && (
@@ -185,7 +183,7 @@ export const Navbar = () => {
                       </AnimatePresence>
                     </div>
                   ) : (
-                    <Link 
+                    <Link
                       to={link.path}
                       className="block py-4 text-cream text-lg font-medium hover:text-accent transition-colors"
                     >
@@ -194,7 +192,7 @@ export const Navbar = () => {
                   )}
                 </motion.div>
               ))}
-              
+
               {/* Mobile CTA */}
               <motion.div
                 initial={{ opacity: 0, y: 30 }}

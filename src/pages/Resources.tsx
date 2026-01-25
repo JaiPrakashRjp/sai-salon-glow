@@ -6,7 +6,13 @@ import hairImage from '@/assets/service-hair.jpg';
 import skinImage from '@/assets/service-skin.jpg';
 import makeupImage from '@/assets/service-makeup.jpg';
 
-// Helper component for Brand Cards - DARK THEME VARIANT
+// Brand Logo Imports (only files without spaces in names)
+import lorealLogo from '@/assets/loreal-logo.png';
+import matrixLogo from '@/assets/matrix-club-logo.png';
+import schwarzkopfLogo from '@/assets/schwarzkopf-professional-logo-png_seeklogo-123625.png';
+import gkHairLogo from '@/assets/gk_hair_w_salon_coral_springs_products.png';
+
+// Helper component for Brand Cards - REDESIGNED WITH LARGER GOLD LOGOS
 const BrandCard = ({ brand, index }: { brand: string; index: number }) => {
   const logoSlug = brand
     .toLowerCase()
@@ -14,45 +20,63 @@ const BrandCard = ({ brand, index }: { brand: string; index: number }) => {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 
+  // Map brand names to their logo files
+  const logoOverrides: Record<string, string> = {
+    // Hair brands - External URLs
+    'Brillare': 'https://www.brillare.co.in/cdn/shop/files/logo.svg?height=100&v=1719305859',
+    'Beardo': 'https://cdn.brandfetch.io/idlsrfdxwW/w/261/h/101/theme/light/logo.png?c=1bxid64Mup7aczewSAYMX&t=1667567361157',
+    'Streax Professional': 'https://professional.streax.in/wp-content/uploads/2020/12/streax-pro-logo-big.png',
+    // Hair brands - Local imports
+    'L\'Oréal Professionnel': lorealLogo,
+    'Matrix': matrixLogo,
+    'Schwarzkopf Professional': schwarzkopfLogo,
+    'GK Hair': gkHairLogo,
+    // Hair brands - Public folder logos
+    'Garnier': '/brands/garnier.png',
+    'iNOA': '/brands/inoa.png',
+    // Skin brands - External URLs
+    'FYC Professional': 'https://fycprofessional.com/cdn/shop/files/fyc_Logo_b95e181b-f386-472a-bc06-d9c623805065.png?v=1737368760&width=500',
+    'Lotus Professional': 'https://lotus-professional.com/cdn/shop/files/LP_Logo_ba432d4e-6d6d-4af9-9fc2-1dae4206dd23_110x@2x.png?v=1672664389',
+    'O3+': 'https://www.kindpng.com/picc/m/409-4096563_o3-logo-hd-png-download.png',
+    'Raaga Professional': 'https://www.raagaprofessional.com/cdn/shop/files/Raaga_Logo-01.png?v=1728972735&width=320',
+    // Makeup brands - External URLs
+    'Kryolan': 'https://static3.kryolan.com/sites/all/themes/kryolan/img/kryolan-professional-make-up-logo.svg',
+    'M·A·C Cosmetics': '/brands/mac.png',
+    'Bobbi Brown': '/brands/bobbi-brown.png',
+    'Huda Beauty': '/brands/huda-beauty.png',
+    'Jacqueline USA': 'https://jaqulineusa.com/cdn/shop/files/jaquline-logo-1_300x.png?v=1645427347',
+    'Laura Mercier': '/brands/laura-mercier.png',
+    'Too Faced': '/brands/too-faced.png',
+    'NARS': '/brands/nars.png',
+    'L.A. Girl': '/brands/la-girl.png',
+    'Smashbox': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrtwd36l4bDTLHBsPXVN3wV-F2lcxSAcnXyQ&s',
+    'NYX Professional Makeup': '/brands/nyx.png',
+    'Recode Studios': 'https://shop.recodestudios.com/cdn/shop/files/Recode_Logo.png?v=1699509411&width=600',
+    'Pixi': '/brands/pixi.png',
+    'Sephora': '/brands/sephora.png',
+    'Urban Decay': '/brands/urban-decay.png',
+
+    'PAC Cosmetics': 'https://www.paccosmetics.com/cdn/shop/files/LOGO_White.png?v=1702369204&width=100',
+    'e.l.f. Cosmetics': '/brands/elf.png',
+    'Maybelline New York': '/brands/maybelline.png',
+    'Inglot': '/brands/inglot.png',
+  };
+
+  const imgSrc = logoOverrides[brand] || `/brands/${logoSlug}.png`;
+
   return (
-    <div className="h-full w-[160px] md:w-[200px] flex-shrink-0">
-      <div className="group bg-charcoal p-4 rounded-xl flex flex-col items-center justify-center gap-3 h-32 hover:bg-charcoal/80 hover:-translate-y-1 transition-all duration-300 border border-white/5 hover:border-gold/20 shadow-lg hover:shadow-gold/5 cursor-pointer">
-        <div className="relative w-16 h-16 flex items-center justify-center">
+    <div className="h-full w-[220px] md:w-[260px] flex-shrink-0">
+      <div className="group bg-charcoal p-8 rounded-2xl flex items-center justify-center h-48 hover:bg-charcoal/80 hover:-translate-y-1 transition-all duration-300 border border-white/5 hover:border-gold/30 shadow-lg hover:shadow-gold/10 cursor-pointer">
+        <div className="relative w-full h-full flex items-center justify-center">
           <img
-            src={`/brands/${logoSlug}.png`}
+            src={imgSrc}
             alt={`${brand} logo`}
-            className="w-full h-full object-contain opacity-100 transition-opacity"
-            onError={(e) => {
-              e.currentTarget.style.display = 'none';
-              const fallback = e.currentTarget.nextElementSibling as HTMLElement;
-              if (fallback) fallback.style.display = 'flex';
+            className="w-full h-full object-contain transition-all duration-300"
+            style={{
+              filter: 'brightness(0) saturate(100%) invert(81%) sepia(35%) saturate(885%) hue-rotate(357deg) brightness(88%) contrast(90%)',
             }}
           />
-          {/* Visual Placeholder (Fallback) */}
-          <div
-            className="hidden w-12 h-12 bg-gradient-to-br from-cream/10 to-cream/5 rounded-full items-center justify-center group-hover:from-gold/20 group-hover:to-gold/10 transition-all duration-500"
-            style={{ display: 'none' }}
-            ref={(el) => {
-              if (el && el.previousElementSibling && (el.previousElementSibling as HTMLImageElement).style.display === 'none') {
-                el.style.display = 'flex';
-              }
-            }}
-          >
-            <span className="font-heading font-bold text-cream/40 group-hover:text-gold transition-colors text-lg">
-              {brand.charAt(0)}
-            </span>
-          </div>
-          <div className="absolute inset-0 flex items-center justify-center -z-10">
-            <div className="w-12 h-12 bg-gradient-to-br from-cream/10 to-cream/5 rounded-full flex items-center justify-center group-hover:from-gold/20 group-hover:to-gold/10 transition-all duration-500">
-              <span className="font-heading font-bold text-cream/40 group-hover:text-gold transition-colors text-lg">
-                {brand.charAt(0)}
-              </span>
-            </div>
-          </div>
         </div>
-        <p className="font-medium text-cream text-center text-xs md:text-sm group-hover:text-gold transition-colors line-clamp-2">
-          {brand}
-        </p>
       </div>
     </div>
   );
@@ -138,23 +162,21 @@ const Resources = () => {
   ];
 
   const hairBrands = [
-    'L\'Oréal Professionnel', 'Matrix', 'Brillare', 'Wella Professionals',
-    'Streax Professional', 'Schwarzkopf Professional', 'Calen', 'Garnier',
-    'Indus Valley', 'iNOA', 'GK Hair', 'Beardo'
+    'L\'Oréal Professionnel', 'Matrix', 'Brillare', 'Streax Professional',
+    'Schwarzkopf Professional', 'Garnier', 'iNOA', 'GK Hair', 'Beardo'
   ];
 
   const skinBrands = [
-    'Raaga Professional', 'Lotus Professional', 'Kanpeki', 'FYC Professional',
-    'Blossom Kochhar', 'VLCC Natural Sciences', 'Astaberry', 'O3+', 'Nature\'s Essence'
+    'Raaga Professional', 'Lotus Professional', 'FYC Professional'
   ];
 
   const makeupBrands = [
     'Kryolan', 'M·A·C Cosmetics', 'Bobbi Brown', 'Huda Beauty',
-    'Jacqueline USA', 'Laura Mercier', 'Artistry', 'Too Faced',
-    'NARS', 'L.A. Girl', 'Smashbox', 'NYX Professional Makeup',
-    'Recode Studios', 'Pixi', 'Sephora', 'Urban Decay',
-    'Charlotte Tilbury', 'PAC Cosmetics', 'e.l.f. Cosmetics',
-    'Maybelline New York', 'Kay Beauty', 'Inglot'
+    'Jacqueline USA', 'Laura Mercier', 'Too Faced',
+    'NARS', 'L.A. Girl', 'NYX Professional Makeup',
+    'Recode Studios', 'Pixi', 'Sephora', 'Urban Decay'
+    , 'PAC Cosmetics', 'e.l.f. Cosmetics',
+    'Maybelline New York', 'Inglot'
   ];
 
   return (
