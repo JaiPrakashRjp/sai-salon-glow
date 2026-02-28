@@ -152,7 +152,18 @@ const Footer = () => {
             <p className="text-cream-dark text-sm">
               © {currentYear} Sai Salon. All rights reserved.
             </p>
-
+            <p className="text-cream-dark text-sm">
+              Built by{' '}
+              <a
+                href="https://www.jpworks.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block hover:opacity-80 transition-opacity"
+              >
+                <span className="font-semibold text-white">JP</span>
+                <span className="font-semibold text-accent">works._</span>
+              </a>
+            </p>
           </div>
         </div>
       </div>
