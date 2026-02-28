@@ -3,7 +3,7 @@ import { Scissors, Droplets, Palette, Sparkles } from 'lucide-react';
 import Layout from '@/components/Layout';
 import { AnimatedSection } from '@/components/animations/AnimatedSection';
 import MenuCard from '@/components/MenuCard';
-import hairImage from '@/assets/service-hair.jpg';
+const hairImage = '/gallery/service-hair.jpeg';
 
 const Hair = () => {
   const oilTreatmentMenu = {

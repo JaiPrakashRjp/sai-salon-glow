@@ -5,10 +5,11 @@ import { ArrowRight, Scissors, Sparkles, Heart, ChevronDown, Star, Phone, Chevro
 import Layout from '@/components/Layout';
 import { AnimatedSection, FadeIn, ScaleIn, ParallaxImage } from '@/components/animations/AnimatedSection';
 import { fetchApprovedTestimonials, type Testimonial } from '@/utils/testimonial-utils';
-import heroImage from '@/assets/hero-salon.jpg';
-import hairImage from '@/assets/service-hair.jpg';
-import skinImage from '@/assets/service-skin.jpg';
-import makeupImage from '@/assets/service-makeup.jpg';
+import heroImage from '@/assets/main hero section image.jpeg';
+const hairImage = '/gallery/service-hair.jpeg';
+const skinImage = '/gallery/service-skin.jpeg';
+const makeupImage = '/gallery/service-makeup.jpeg';
+import whySaiImage from '@/assets/gallery/10.jpeg';
 
 const Index = () => {
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
@@ -87,27 +88,90 @@ const Index = () => {
 
   return (
     <Layout>
-      {/* Hero Section */}
+      {/* Hero Section — Ultra Premium */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        {/* Background Image with Overlay */}
+        {/* Background Image with slow zoom */}
         <div className="absolute inset-0">
           <img
             src={heroImage}
             alt="Sai Salon Interior"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover animate-hero-zoom"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary/60 to-primary/90" />
+          {/* Cinematic dark overlay */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/70 to-black/90" />
+          {/* Heavy vignette edges */}
+          <div className="absolute inset-0 shadow-[inset_0_0_250px_100px_rgba(0,0,0,0.95)]" />
+          {/* Warm gold tint in center */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_hsl(38,70%,60%,0.1)_0%,_transparent_60%)]" />
+          {/* Film grain texture */}
+          <div className="absolute inset-0 opacity-[0.03] bg-[url('data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22/%3E%3C/svg%3E')]" />
+        </div>
+
+        {/* Floating gold particles */}
+        <div className="absolute inset-0 z-[1] overflow-hidden pointer-events-none">
+          {[...Array(6)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute w-1 h-1 rounded-full bg-gold/40"
+              style={{
+                left: `${15 + i * 14}%`,
+                top: `${20 + (i % 3) * 25}%`,
+              }}
+              animate={{
+                y: [0, -30, 0],
+                opacity: [0, 0.8, 0],
+                scale: [0.5, 1, 0.5],
+              }}
+              transition={{
+                duration: 3 + i * 0.5,
+                repeat: Infinity,
+                delay: i * 0.7,
+                ease: 'easeInOut',
+              }}
+            />
+          ))}
+        </div>
+
+        {/* Decorative gold corner frames */}
+        <div className="absolute inset-0 z-[2] pointer-events-none">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.2, duration: 1.5 }}
+            className="absolute inset-8 md:inset-16 lg:inset-20"
+          >
+            {/* Top-left corner */}
+            <div className="absolute top-0 left-0 w-16 md:w-24 h-16 md:h-24 border-t border-l border-gold/25" />
+            {/* Top-right corner */}
+            <div className="absolute top-0 right-0 w-16 md:w-24 h-16 md:h-24 border-t border-r border-gold/25" />
+            {/* Bottom-left corner */}
+            <div className="absolute bottom-0 left-0 w-16 md:w-24 h-16 md:h-24 border-b border-l border-gold/25" />
+            {/* Bottom-right corner */}
+            <div className="absolute bottom-0 right-0 w-16 md:w-24 h-16 md:h-24 border-b border-r border-gold/25" />
+          </motion.div>
         </div>
 
         {/* Hero Content */}
         <div className="relative z-10 container mx-auto px-4 lg:px-8 text-center">
+          {/* Decorative top ornament */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="mb-8"
+            initial={{ opacity: 0, scaleX: 0 }}
+            animate={{ opacity: 1, scaleX: 1 }}
+            transition={{ duration: 1, ease: 'easeOut' }}
+            className="flex items-center justify-center gap-3 mb-8"
           >
-            <span className="inline-block px-4 py-2 bg-accent/20 text-accent rounded-full text-sm font-medium tracking-wide mb-6">
+            <div className="w-10 md:w-16 h-[1px] bg-gradient-to-r from-transparent to-gold/50" />
+            <div className="w-1.5 h-1.5 rounded-full bg-gold/40" />
+            <div className="w-10 md:w-16 h-[1px] bg-gradient-to-l from-transparent to-gold/50" />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.2, ease: 'easeOut' }}
+            className="mb-6"
+          >
+            <span className="inline-block px-6 py-2.5 border border-gold/30 text-gold rounded-full text-[10px] md:text-xs font-medium tracking-[0.3em] uppercase backdrop-blur-sm bg-gold/[0.03]">
               Premium Salon in Bangalore
             </span>
           </motion.div>
@@ -115,33 +179,49 @@ const Index = () => {
           <motion.h1
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
-            className="font-heading text-4xl md:text-6xl lg:text-7xl font-bold text-cream mb-6 leading-tight"
+            transition={{ duration: 1, delay: 0.3, ease: 'easeOut' }}
+            className="font-heading text-4xl md:text-6xl lg:text-7xl font-bold text-cream mb-4 leading-tight"
           >
-            Redefining
-            <span className="block text-gradient-gold">Hair, Skin & Makeup</span>
+            <span className="block tracking-[0.2em] md:tracking-[0.3em] uppercase text-2xl md:text-4xl lg:text-5xl font-extralight text-cream/70 mb-3">
+              Redefining
+            </span>
+            <span className="block text-gold text-5xl md:text-7xl lg:text-8xl">
+              Hair, Skin & Makeup
+            </span>
           </motion.h1>
 
+          {/* Ornamental gold divider */}
+          <motion.div
+            initial={{ scaleX: 0, opacity: 0 }}
+            animate={{ scaleX: 1, opacity: 1 }}
+            transition={{ duration: 1, delay: 0.7, ease: 'easeOut' }}
+            className="flex items-center justify-center gap-3 my-8"
+          >
+            <div className="w-16 md:w-24 h-[1px] bg-gradient-to-r from-transparent to-gold/60" />
+            <div className="w-1.5 h-1.5 rounded-full bg-gold/50 animate-pulse" />
+            <div className="w-16 md:w-24 h-[1px] bg-gradient-to-l from-transparent to-gold/60" />
+          </motion.div>
+
           <motion.p
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4, ease: 'easeOut' }}
-            className="text-cream-dark text-lg md:text-xl max-w-2xl mx-auto mb-10"
+            transition={{ duration: 1, delay: 0.6, ease: 'easeOut' }}
+            className="text-cream-dark/70 text-sm md:text-base lg:text-lg tracking-[0.08em] max-w-lg mx-auto mb-14 font-light leading-relaxed"
           >
             Experience luxury beauty services with personalized care from our expert stylists.
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6, ease: 'easeOut' }}
-            className="flex flex-col sm:flex-row gap-4 justify-center"
+            transition={{ duration: 1, delay: 0.9, ease: 'easeOut' }}
+            className="flex flex-col sm:flex-row gap-5 justify-center"
           >
-            <Link to="/contact" className="btn-hero">
+            <Link to="/contact" className="group relative inline-flex items-center justify-center gap-2 px-10 py-4 text-sm font-medium tracking-[0.15em] uppercase transition-all duration-500 ease-out rounded-full bg-accent text-white hover:bg-salon-red-dark hover:scale-105 hover:shadow-luxury">
               Book Appointment
-              <ArrowRight className="w-5 h-5" />
+              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
-            <Link to="/hair" className="btn-hero-outline">
+            <Link to="/hair" className="inline-flex items-center justify-center gap-2 px-10 py-4 text-sm font-medium tracking-[0.15em] uppercase transition-all duration-500 ease-out rounded-full border border-cream/20 text-cream/80 hover:border-gold/40 hover:text-gold hover:bg-gold/[0.05] backdrop-blur-sm">
               Explore Services
             </Link>
           </motion.div>
@@ -151,16 +231,16 @@ const Index = () => {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.8 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
+          transition={{ delay: 1.5, duration: 1 }}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
         >
           <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-            className="flex flex-col items-center text-cream-dark"
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
+            className="flex flex-col items-center text-gold/40"
           >
-            <span className="text-xs tracking-widest uppercase mb-2">Scroll</span>
-            <ChevronDown className="w-5 h-5" />
+            <span className="text-[10px] tracking-[0.3em] uppercase mb-2">Scroll</span>
+            <ChevronDown className="w-4 h-4" />
           </motion.div>
         </motion.div>
       </section>
@@ -190,9 +270,11 @@ const Index = () => {
                   <img
                     src={service.image}
                     alt={service.title}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="absolute inset-0 w-full h-full object-cover object-center transition-all duration-[800ms] ease-out group-hover:scale-110 group-hover:brightness-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/40 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/30 to-transparent group-hover:via-primary/20 transition-all duration-500" />
+                  {/* Gold border on hover */}
+                  <div className="absolute inset-3 border border-gold/0 group-hover:border-gold/30 rounded-2xl transition-all duration-700" />
 
                   <div className="absolute inset-0 flex flex-col justify-end p-8">
                     <div className="flex items-center gap-3 mb-4">
@@ -250,21 +332,19 @@ const Index = () => {
 
             <ScaleIn delay={0.3}>
               <div className="relative">
-                <ParallaxImage
-                  src={hairImage}
-                  alt="Salon Experience"
-                  className="rounded-3xl aspect-[4/5]"
-                />
-                <div className="absolute -bottom-8 -left-8 bg-card p-6 rounded-2xl shadow-luxury-lg max-w-[260px]">
-                  <div className="flex items-center gap-2 mb-2">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-gold text-gold" />
-                    ))}
-                  </div>
-                  <p className="text-sm text-muted-foreground">
-                    "Best salon experience in Bangalore!"
-                  </p>
-                </div>
+                <motion.div
+                  className="overflow-hidden rounded-3xl aspect-[4/5]"
+                  whileHover={{ scale: 1.02 }}
+                  transition={{ duration: 0.5 }}
+                >
+                  <motion.img
+                    src={whySaiImage}
+                    alt="Bridal Makeup by Sai Salon"
+                    className="w-full h-full object-cover object-top"
+                    whileHover={{ scale: 1.1 }}
+                    transition={{ duration: 0.7, ease: 'easeOut' }}
+                  />
+                </motion.div>
               </div>
             </ScaleIn>
           </div>

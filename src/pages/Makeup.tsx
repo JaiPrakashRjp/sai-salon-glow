@@ -3,7 +3,7 @@ import { Crown, Heart, Sparkles, Camera, Star } from 'lucide-react';
 import Layout from '@/components/Layout';
 import { AnimatedSection } from '@/components/animations/AnimatedSection';
 import MenuCard from '@/components/MenuCard';
-import makeupImage from '@/assets/service-makeup.jpg';
+const makeupImage = '/gallery/service-makeup.jpeg';
 
 const Makeup = () => {
   const bridalMenu = {

@@ -175,6 +175,23 @@
   .text-gradient-gold {
     @apply bg-gradient-to-r from-gold via-secondary to-gold-light bg-clip-text text-transparent;
   }
+
+  /* Gold shimmer text for hero */
+  .text-gradient-gold-shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--gold)) 0%,
+      hsl(var(--gold-light)) 30%,
+      hsl(38 90% 80%) 50%,
+      hsl(var(--gold-light)) 70%,
+      hsl(var(--gold)) 100%
+    );
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: goldShimmer 6s ease-in-out infinite;
+  }
   
   /* Elegant Underline Animation */
   .link-underline {
@@ -298,6 +315,47 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Hero slow zoom */
+@keyframes heroZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.2);
+  }
+}
+
+.animate-hero-zoom {
+  animation: heroZoom 20s ease-out forwards;
+}
+
+/* Gold shimmer sweep */
+@keyframes goldShimmer {
+  0% {
+    background-position: 200% center;
+  }
+  50% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Soft gold glow pulse */
+@keyframes goldGlow {
+  0%, 100% {
+    text-shadow: 0 0 20px hsl(38 70% 60% / 0.15);
+  }
+  50% {
+    text-shadow: 0 0 40px hsl(38 70% 60% / 0.3), 0 0 80px hsl(38 70% 60% / 0.1);
+  }
+}
+
+.animate-gold-glow {
+  animation: goldGlow 4s ease-in-out infinite;
 }
 
 /* Scroll Indicator Animation */

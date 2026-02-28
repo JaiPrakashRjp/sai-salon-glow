@@ -3,7 +3,7 @@ import { Sparkles, Droplets } from 'lucide-react';
 import Layout from '@/components/Layout';
 import { AnimatedSection } from '@/components/animations/AnimatedSection';
 import MenuCard from '@/components/MenuCard';
-import skinImage from '@/assets/service-skin.jpg';
+const skinImage = '/gallery/service-skin.jpeg';
 
 const Skin = () => {
   const threadingMenu = {

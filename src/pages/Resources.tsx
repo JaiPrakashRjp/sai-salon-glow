@@ -1,10 +1,10 @@
-import { motion } from 'framer-motion';
-import { Image, Package } from 'lucide-react';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Image, Package, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import Layout from '@/components/Layout';
 import { AnimatedSection, FadeIn } from '@/components/animations/AnimatedSection';
-import hairImage from '@/assets/service-hair.jpg';
-import skinImage from '@/assets/service-skin.jpg';
-import makeupImage from '@/assets/service-makeup.jpg';
+
+// Gallery images served from public/ (not bundled — loads fast)
 
 // Brand Logo Imports (only files without spaces in names)
 import lorealLogo from '@/assets/loreal-logo.png';
@@ -151,15 +151,123 @@ const CSSMarquee = ({ brands, reverse = false }: { brands: string[], reverse?: b
   )
 }
 
+const galleryImages = [
+  '/gallery/pic1.jpg', '/gallery/1.jpeg', '/gallery/2.jpeg',
+  '/gallery/pic2.jpg', '/gallery/3.jpeg', '/gallery/5.jpeg',
+  '/gallery/pic3.jpg', '/gallery/6.jpeg', '/gallery/7.jpeg',
+  '/gallery/9.jpeg', '/gallery/14.jpeg', '/gallery/12.jpeg',
+  '/gallery/13.jpeg', '/gallery/11.jpeg', '/gallery/15.jpeg',
+];
+
+// Lightbox component
+const Lightbox = ({ images, index, onClose, onPrev, onNext }: {
+  images: string[]; index: number; onClose: () => void; onPrev: () => void; onNext: () => void;
+}) => (
+  <AnimatePresence>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center"
+      onClick={onClose}
+    >
+      <button onClick={onClose} className="absolute top-6 right-6 text-white/70 hover:text-white z-50 p-2">
+        <X className="w-7 h-7" />
+      </button>
+      <button
+        onClick={(e) => { e.stopPropagation(); onPrev(); }}
+        className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 bg-white/10 hover:bg-gold/30 text-white p-3 rounded-full transition-all z-50"
+      >
+        <ChevronLeft className="w-6 h-6" />
+      </button>
+      <button
+        onClick={(e) => { e.stopPropagation(); onNext(); }}
+        className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 bg-white/10 hover:bg-gold/30 text-white p-3 rounded-full transition-all z-50"
+      >
+        <ChevronRight className="w-6 h-6" />
+      </button>
+      <motion.img
+        key={index}
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.3 }}
+        src={images[index]}
+        alt={`Gallery ${index + 1}`}
+        className="max-h-[90vh] max-w-[90vw] object-contain rounded-lg"
+        onClick={(e) => e.stopPropagation()}
+      />
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/50 text-sm tracking-wider">
+        {index + 1} / {images.length}
+      </div>
+    </motion.div>
+  </AnimatePresence>
+);
+
+// Gallery card with skeleton + hover
+const GalleryCard = ({ img, index, span, onClick }: {
+  img: string; index: number; span: string; onClick: () => void;
+}) => {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.92 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.6, delay: (index % 4) * 0.1, ease: [0.25, 0.1, 0.25, 1] }}
+      className={span}
+    >
+      <div
+        className="group relative overflow-hidden rounded-2xl cursor-pointer bg-charcoal h-full"
+        onClick={onClick}
+      >
+        {/* Skeleton */}
+        {!loaded && (
+          <div className="absolute inset-0 rounded-2xl bg-charcoal animate-pulse z-10">
+            <div className="w-full h-full rounded-2xl bg-gradient-to-br from-charcoal via-white/[0.03] to-charcoal" />
+          </div>
+        )}
+        {/* Image */}
+        <img
+          src={img}
+          alt={`Gallery ${index + 1}`}
+          onLoad={() => setLoaded(true)}
+          className={`w-full h-full object-cover object-[center_30%] rounded-2xl transition-all duration-[800ms] ease-out group-hover:scale-110 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+        />
+        {/* Hover: cinematic dark gradient */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
+        {/* Hover: gold inner frame */}
+        <div className="absolute inset-3 border border-gold/0 group-hover:border-gold/30 rounded-xl transition-all duration-700" />
+      </div>
+    </motion.div>
+  );
+};
+
+// Layout pattern — each image gets a unique grid span for editorial feel
+// Pattern repeats every 5 images on desktop
+const getGridSpan = (index: number): string => {
+  const pattern = index % 5;
+  switch (pattern) {
+    case 0: return 'col-span-2 row-span-2';     // large hero
+    case 1: return 'col-span-1 row-span-1';     // small
+    case 2: return 'col-span-1 row-span-2';     // tall
+    case 3: return 'col-span-1 row-span-1';     // small
+    case 4: return 'col-span-1 row-span-1';     // small
+    default: return 'col-span-1 row-span-1';
+  }
+};
+
+const getMobileSpan = (index: number): string => {
+  const pattern = index % 3;
+  switch (pattern) {
+    case 0: return 'col-span-2';  // full width
+    case 1: return 'col-span-1';  // half
+    case 2: return 'col-span-1';  // half
+    default: return 'col-span-1';
+  }
+};
+
 const Resources = () => {
-  const galleryItems = [
-    { image: hairImage, title: 'Warm Balayage', description: 'Soft layers with golden highlights' },
-    { image: skinImage, title: 'Glow Facial', description: 'Radiant skin treatment' },
-    { image: makeupImage, title: 'Bridal Glam', description: 'Traditional bridal makeup' },
-    { image: hairImage, title: 'Keratin Treatment', description: 'Smooth, frizz-free finish' },
-    { image: makeupImage, title: 'Party Ready', description: 'Evening makeup look' },
-    { image: skinImage, title: 'Deep Cleanse', description: 'Pore-refining facial' },
-  ];
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const hairBrands = [
     'L\'Oréal Professionnel', 'Matrix', 'Brillare', 'Streax Professional',
@@ -203,36 +311,42 @@ const Resources = () => {
         </div>
       </section>
 
-      {/* Lookbook Gallery */}
-      <section className="py-20 lg:py-28 bg-cream">
-        <div className="container mx-auto px-4 lg:px-8">
-          <AnimatedSection className="mb-12">
-            <div className="flex items-center gap-3 mb-4">
-              <Image className="w-6 h-6 text-accent" />
-              <h2 className="font-heading text-2xl md:text-3xl font-bold">Lookbook Gallery</h2>
-            </div>
-            <p className="text-muted-foreground max-w-2xl">
-              Browse our transformations for inspiration.
-            </p>
-          </AnimatedSection>
+      {/* Lightbox */}
+      {lightboxIndex !== null && (
+        <Lightbox
+          images={galleryImages}
+          index={lightboxIndex}
+          onClose={() => setLightboxIndex(null)}
+          onPrev={() => setLightboxIndex((prev) => (prev! === 0 ? galleryImages.length - 1 : prev! - 1))}
+          onNext={() => setLightboxIndex((prev) => (prev! === galleryImages.length - 1 ? 0 : prev! + 1))}
+        />
+      )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {galleryItems.map((item, index) => (
-              <FadeIn key={item.title + index} delay={index * 0.1}>
-                <div className="group relative overflow-hidden rounded-2xl aspect-square">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-                    <div>
-                      <h4 className="font-heading font-semibold text-cream text-lg">{item.title}</h4>
-                      <p className="text-cream-dark text-sm">{item.description}</p>
-                    </div>
-                  </div>
-                </div>
-              </FadeIn>
+      {/* Editorial Mosaic Gallery */}
+      <section className="py-12 lg:py-20 bg-primary">
+        <div className="container mx-auto px-4 lg:px-8">
+          {/* Desktop: 4-column editorial grid */}
+          <div className="hidden md:grid grid-cols-4 auto-rows-[200px] lg:auto-rows-[240px] gap-3">
+            {galleryImages.map((img, index) => (
+              <GalleryCard
+                key={index}
+                img={img}
+                index={index}
+                span={getGridSpan(index)}
+                onClick={() => setLightboxIndex(index)}
+              />
+            ))}
+          </div>
+          {/* Mobile: 2-column mixed grid */}
+          <div className="grid md:hidden grid-cols-2 auto-rows-[220px] gap-2">
+            {galleryImages.map((img, index) => (
+              <GalleryCard
+                key={index}
+                img={img}
+                index={index}
+                span={getMobileSpan(index)}
+                onClick={() => setLightboxIndex(index)}
+              />
             ))}
           </div>
         </div>
