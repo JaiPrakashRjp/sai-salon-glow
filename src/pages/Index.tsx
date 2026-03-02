@@ -94,7 +94,7 @@ const Index = () => {
   return (
     <Layout>
       {/* Hero Section — Ultra Premium with Parallax + Blur Reveal */}
-      <section ref={heroRef} className="relative min-h-screen flex flex-col justify-end overflow-hidden pb-6 md:pb-12">
+      <section ref={heroRef} className="relative min-h-screen flex flex-col justify-center md:justify-end overflow-hidden pt-20 pb-6 md:pt-0 md:pb-12">
         {/* Background Image with blur reveal + parallax */}
         <motion.div className="absolute inset-0" style={{ y: heroY }}>
           <img
