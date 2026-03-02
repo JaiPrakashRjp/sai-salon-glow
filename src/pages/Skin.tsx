@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Sparkles, Droplets } from 'lucide-react';
+import { Sparkles, Droplets, Sun, Gem, Hand, Ear } from 'lucide-react';
 import Layout from '@/components/Layout';
 import { AnimatedSection } from '@/components/animations/AnimatedSection';
 import MenuCard from '@/components/MenuCard';
@@ -14,14 +14,14 @@ const Skin = () => {
         title: 'Face Threading',
         icon: <Sparkles className="w-5 h-5" />,
         items: [
-          { name: 'Eyebrows', description: 'Perfect arch shaping for your face' },
-          { name: 'Upper Lip', description: 'Quick and gentle hair removal' },
-          { name: 'Lower Lip', description: 'Smooth and clean finish' },
-          { name: 'Chin', description: 'Precise threading for defined jawline' },
-          { name: 'Forehead', description: 'Clean and smooth forehead' },
-          { name: 'Neck', description: 'Neat and tidy neckline' },
-          { name: 'Sidelock', description: 'Refined side profile' },
-          { name: 'Full Face', description: 'Complete facial threading service' },
+          { name: 'Eyebrows', description: 'Perfect arch shaping for your face', price: '₹50' },
+          { name: 'Upper Lip', description: 'Quick and gentle hair removal', price: '₹30' },
+          { name: 'Lower Lip', description: 'Smooth and clean finish', price: '₹30' },
+          { name: 'Neck', description: 'Neat and tidy neckline', price: '₹40' },
+          { name: 'Chin', description: 'Precise threading for defined jawline', price: '₹40' },
+          { name: 'Forehead', description: 'Clean and smooth forehead', price: '₹30' },
+          { name: 'Sidelock', description: 'Refined side profile', price: '₹40' },
+          { name: 'Full Face', description: 'Complete facial threading service', price: '₹240' },
         ],
       },
     ],
@@ -34,40 +34,142 @@ const Skin = () => {
       {
         title: 'Arms',
         icon: <Droplets className="w-5 h-5" />,
+        priceColumns: ['Honey', 'Rica', 'Chocolate', 'Brazilian'],
         items: [
-          { name: 'Full Arms', description: 'Complete arm waxing from shoulder to wrist' },
-          { name: 'Half Arms', description: 'Elbow to wrist or shoulder to elbow' },
-          { name: '3/4 Arms', description: 'Extended coverage for smooth arms' },
+          { name: 'Full Arms', prices: { Honey: '₹300', Rica: '₹400', Chocolate: '₹350' } },
+          { name: 'Half Arms', prices: { Honey: '₹200', Rica: '₹300', Chocolate: '₹250' } },
+          { name: '3/4 Arms', prices: { Honey: '₹250', Rica: '₹350', Chocolate: '₹300' } },
         ],
       },
       {
         title: 'Legs',
+        priceColumns: ['Honey', 'Rica', 'Chocolate', 'Brazilian'],
         items: [
-          { name: 'Full Leg', description: 'Complete leg waxing from thigh to ankle' },
-          { name: 'Half Leg', description: 'Knee to ankle or thigh to knee' },
-          { name: '3/4 Leg', description: 'Extended coverage for silky legs' },
+          { name: 'Full Leg', prices: { Honey: '₹350', Rica: '₹500', Chocolate: '₹400' } },
+          { name: 'Half Leg', prices: { Honey: '₹250', Rica: '₹300', Chocolate: '₹300' } },
+          { name: '3/4 Leg', prices: { Honey: '₹300', Rica: '₹400', Chocolate: '₹350' } },
         ],
       },
       {
         title: 'Body',
+        priceColumns: ['Honey', 'Rica', 'Chocolate', 'Brazilian'],
         items: [
-          { name: 'Under Arms', description: 'Quick and effective underarm waxing' },
-          { name: 'Stomach', description: 'Smooth stomach area' },
-          { name: 'Back (Blouse Line)', description: 'Perfect for backless outfits' },
-          { name: 'Feet', description: 'Neat and clean feet' },
-          { name: 'Full Body', description: 'Complete body waxing package' },
+          { name: 'Under Arms', prices: { Honey: '₹100', Rica: '₹150', Chocolate: '₹120', Brazilian: '₹150' } },
+          { name: 'Stomach', prices: { Honey: '₹350', Rica: '₹450', Chocolate: '₹380' } },
+          { name: 'Back (Blouse Line)', prices: { Honey: '₹300', Rica: '₹500', Chocolate: '₹400' } },
+          { name: 'Feet', prices: { Honey: '₹100', Rica: '₹150', Chocolate: '₹120' } },
+          { name: 'Full Body', prices: { Honey: '₹1,300', Rica: '₹2,500', Chocolate: '₹1,800' } },
         ],
       },
       {
         title: 'Face',
+        priceColumns: ['Honey', 'Rica', 'Chocolate', 'Brazilian'],
         items: [
-          { name: 'Sidelock', description: 'Clean and defined sidelocks' },
-          { name: 'Full Face', description: 'Complete facial waxing' },
-          { name: 'Upper Lip', description: 'Quick upper lip waxing' },
-          { name: 'Chin', description: 'Smooth chin area' },
-          { name: 'Neck', description: 'Clean neckline' },
+          { name: 'Sidelock', prices: { Honey: '₹80', Rica: '₹100', Chocolate: '₹90', Brazilian: '₹100' } },
+          { name: 'Full Face', prices: { Honey: '₹200', Rica: '₹300', Chocolate: '₹250' } },
+          { name: 'Upper Lip', prices: { Honey: '₹50', Rica: '₹80', Chocolate: '₹60' } },
+          { name: 'Chin', prices: { Honey: '₹50', Rica: '₹80', Chocolate: '₹60', Brazilian: '₹70' } },
+          { name: 'Neck', prices: { Honey: '₹50', Rica: '₹80', Chocolate: '₹60', Brazilian: '₹150' } },
         ],
-        note: 'Brazilian wax available for selected areas',
+      },
+    ],
+  };
+
+  const tanRemovalMenu = {
+    title: 'Skin Treatment',
+    subtitle: 'Tan removal and skin rejuvenation services',
+    sections: [
+      {
+        title: 'Tan Removal Treatment',
+        icon: <Sun className="w-5 h-5" />,
+        items: [
+          { name: 'Face De-Tan', price: '₹450*' },
+          { name: 'Face Un-Tan', price: '₹800' },
+          { name: 'Neck De-Tan', price: '₹200*' },
+          { name: 'Neck Un-Tan', price: '₹300' },
+          { name: 'Face & Neck De-Tan', price: '₹600*' },
+          { name: 'Face & Neck Un-Tan', price: '₹1,000' },
+          { name: 'Hand Tan Removal', price: '₹850*' },
+          { name: 'Under Arms', price: '₹200*' },
+          { name: 'Leg Tan Removal', price: '₹850*' },
+          { name: 'Foot Tan Removal', price: '₹400*' },
+          { name: 'Back Tan Removal', price: '₹600*' },
+        ],
+        note: '*Prices may vary based on area and condition',
+      },
+    ],
+  };
+
+  const facialsMenu = {
+    title: 'Facials',
+    subtitle: 'Rejuvenating facial treatments for glowing skin',
+    sections: [
+      {
+        title: 'Standard Facials',
+        icon: <Sparkles className="w-5 h-5" />,
+        items: [
+          { name: 'Regular Facial', price: '₹800' },
+          { name: 'Fruit Facial', price: '₹900' },
+          { name: 'Papaya Facial', price: '₹900' },
+          { name: 'Banana Facial', price: '₹800' },
+          { name: 'Orange Facial', price: '₹1,000' },
+          { name: 'Wine Facial', price: '₹950' },
+          { name: 'Pearl Facial', price: '₹950' },
+          { name: 'Gold Facial', price: '₹1,500' },
+          { name: 'Diamond Facial', price: '₹1,400' },
+          { name: 'Platinum Facial', price: '₹1,500' },
+        ],
+        note: 'Cleanup 40% off on the mentioned charges',
+      },
+      {
+        title: 'Premium Facials',
+        icon: <Gem className="w-5 h-5" />,
+        items: [
+          { name: 'Aroma Skin Lightening Facial', price: '₹1,800' },
+          { name: 'Active Charcoal Facial', price: '₹2,000' },
+          { name: '24 Karat Gold Facial', price: '₹2,200' },
+          { name: 'O3+ Facial', price: '₹2,500' },
+          { name: 'Oxygen Facial', price: '₹2,500' },
+          { name: 'Flawless Bridal Glow Facial', price: '₹2,800' },
+        ],
+        note: 'Facial with Hydra Machine will be extra ₹1,500 on the mentioned charges',
+      },
+      {
+        title: 'Hydra Facials',
+        items: [
+          { name: 'Regular Hydra Facial', price: '₹3,000' },
+          { name: 'Japanese Hydra Facial', price: '₹4,500' },
+          { name: 'Korean Hydra Facial', price: '₹6,000' },
+        ],
+      },
+    ],
+  };
+
+  const nailsMenu = {
+    title: 'Manicure, Pedicure & More',
+    subtitle: 'Complete nail care and additional services',
+    sections: [
+      {
+        title: 'Manicure & Pedicure',
+        icon: <Hand className="w-5 h-5" />,
+        items: [
+          { name: 'Regular Manicure', price: '₹250' },
+          { name: 'French Manicure', price: '₹300' },
+          { name: 'Crystal Manicure', price: '₹350' },
+          { name: 'Regular Pedicure', price: '₹400' },
+          { name: 'French Pedicure', price: '₹450' },
+          { name: 'Crystal Pedicure', price: '₹500' },
+          { name: 'Nail Cut & File', price: '₹100' },
+          { name: 'Nail Polish', price: '₹120' },
+        ],
+      },
+      {
+        title: 'Additional Services',
+        icon: <Ear className="w-5 h-5" />,
+        items: [
+          { name: 'Derma Planning', description: 'Professional dermaplaning for smooth, radiant skin', price: '₹1,500' },
+          { name: 'Ear Piercing', description: 'Safe and hygienic ear piercing', price: '₹170' },
+        ],
       },
     ],
   };
@@ -95,7 +197,7 @@ const Skin = () => {
               Radiant Skin Care
             </h1>
             <p className="text-cream-dark text-lg max-w-xl">
-              Professional threading and waxing services for smooth, flawless skin.
+              Professional threading, waxing, facials, and skin treatments for smooth, flawless skin.
             </p>
           </motion.div>
         </div>
@@ -138,7 +240,24 @@ const Skin = () => {
           <div className="flex flex-col gap-8 max-w-3xl mx-auto">
             <MenuCard {...threadingMenu} />
             <MenuCard {...waxingMenu} />
+            <MenuCard {...tanRemovalMenu} />
+            <MenuCard {...facialsMenu} />
+            <MenuCard {...nailsMenu} />
           </div>
+
+          {/* Home Services Banner */}
+          <AnimatedSection className="mt-12 max-w-3xl mx-auto">
+            <div className="bg-primary text-primary-foreground rounded-2xl p-6 md:p-8 text-center">
+              <h3 className="font-heading text-xl md:text-2xl font-bold text-gold mb-3">
+                Home Services Available
+              </h3>
+              <p className="text-cream-dark">
+                No extra charge for bills of <span className="text-gold font-semibold">₹1,000</span> or more.
+                <br />
+                <span className="text-gold font-semibold">₹200</span> extra if below ₹1,000.
+              </p>
+            </div>
+          </AnimatedSection>
         </div>
       </section>
     </Layout>

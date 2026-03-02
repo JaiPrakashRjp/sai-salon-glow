@@ -153,10 +153,11 @@ const CSSMarquee = ({ brands, reverse = false }: { brands: string[], reverse?: b
 
 const galleryImages = [
   '/gallery/pic1.jpg', '/gallery/1.jpeg', '/gallery/2.jpeg',
-  '/gallery/pic2.jpg', '/gallery/3.jpeg', '/gallery/5.jpeg',
-  '/gallery/pic3.jpg', '/gallery/6.jpeg', '/gallery/7.jpeg',
-  '/gallery/9.jpeg', '/gallery/14.jpeg', '/gallery/12.jpeg',
-  '/gallery/13.jpeg', '/gallery/11.jpeg', '/gallery/15.jpeg',
+  '/gallery/3.jpeg', '/gallery/5.jpeg',
+  '/gallery/10.jpeg', '/gallery/pic3.jpg', '/gallery/6.jpeg',
+  '/gallery/7.jpeg', '/gallery/9.jpeg',
+  '/gallery/18.jpeg', '/gallery/12.jpeg', '/gallery/13.jpeg',
+  '/gallery/19.jpeg', '/gallery/15.jpeg',
 ];
 
 // Lightbox component
@@ -244,7 +245,13 @@ const GalleryCard = ({ img, index, span, onClick }: {
 
 // Layout pattern — each image gets a unique grid span for editorial feel
 // Pattern repeats every 5 images on desktop
-const getGridSpan = (index: number): string => {
+const getGridSpan = (index: number, total: number): string => {
+  // If we're in the last incomplete group, fill evenly
+  const remaining = total - Math.floor(total / 5) * 5;
+  const lastGroupStart = total - remaining;
+  if (remaining > 0 && index >= lastGroupStart) {
+    return remaining <= 2 ? 'col-span-2 row-span-1' : 'col-span-1 row-span-1';
+  }
   const pattern = index % 5;
   switch (pattern) {
     case 0: return 'col-span-2 row-span-2';     // large hero
@@ -332,7 +339,7 @@ const Resources = () => {
                 key={index}
                 img={img}
                 index={index}
-                span={getGridSpan(index)}
+                span={getGridSpan(index, galleryImages.length)}
                 onClick={() => setLightboxIndex(index)}
               />
             ))}

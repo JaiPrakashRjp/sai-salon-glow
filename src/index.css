@@ -317,18 +317,23 @@
   }
 }
 
-/* Hero slow zoom */
-@keyframes heroZoom {
+/* Hero blur reveal + slow zoom */
+@keyframes heroBlurReveal {
   0% {
-    transform: scale(1);
+    transform: scale(1.15);
+    filter: blur(12px);
+  }
+  30% {
+    filter: blur(0px);
   }
   100% {
-    transform: scale(1.2);
+    transform: scale(1.25);
+    filter: blur(0px);
   }
 }
 
 .animate-hero-zoom {
-  animation: heroZoom 20s ease-out forwards;
+  animation: heroBlurReveal 18s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
 }
 
 /* Gold shimmer sweep */
