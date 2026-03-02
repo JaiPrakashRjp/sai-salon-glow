@@ -86,9 +86,10 @@ const OfferDrawer = () => {
                   {/* Divider */}
                   <div className="w-12 h-[1px] bg-white/10 mb-6" />
 
-                  {/* Perks */}
+                  {/* Package includes */}
+                  <p className="text-white/25 text-[10px] tracking-[0.2em] uppercase mb-3">Package Includes</p>
                   <div className="space-y-3 mb-10">
-                    {['Premium De-Tan treatment', 'Fresh haircut with blow dry', 'Beard trim & shape'].map((item) => (
+                    {['Face De-Tan Treatment', 'Stylish Haircut', 'Beard Trimming & Shaping'].map((item) => (
                       <div key={item} className="flex items-center gap-3">
                         <div className="w-1 h-1 rounded-full bg-gold/60" />
                         <span className="text-white/40 text-sm font-light">{item}</span>

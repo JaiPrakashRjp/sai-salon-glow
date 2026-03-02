@@ -94,7 +94,7 @@ const Index = () => {
   return (
     <Layout>
       {/* Hero Section — Ultra Premium with Parallax + Blur Reveal */}
-      <section ref={heroRef} className="relative min-h-screen flex items-end overflow-hidden pb-12">
+      <section ref={heroRef} className="relative min-h-screen flex flex-col justify-end overflow-hidden pb-6 md:pb-12">
         {/* Background Image with blur reveal + parallax */}
         <motion.div className="absolute inset-0" style={{ y: heroY }}>
           <img
@@ -102,34 +102,34 @@ const Index = () => {
             alt="Sai Salon"
             className="w-full h-[120%] object-cover animate-hero-zoom"
           />
-          {/* Cinematic gradient — heavier on left for text readability */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/75 to-black/30" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/50" />
+          {/* Cinematic gradient — full coverage on mobile, left-heavy on desktop */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/70 to-black/50 md:bg-gradient-to-r md:from-black/95 md:via-black/75 md:to-black/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40" />
           {/* Warm gold tint — dreamy feel */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_40%,_rgba(212,175,55,0.06)_0%,_transparent_70%)]" />
         </motion.div>
 
-        {/* Gold corner frame accents — pushed down to clear navbar */}
-        <div className="absolute inset-0 z-[2] pointer-events-none">
+        {/* Gold corner frame — hidden on mobile, shown on desktop */}
+        <div className="absolute inset-0 z-[2] pointer-events-none hidden md:block">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.2, duration: 2 }}
-            className="absolute top-24 bottom-6 left-6 right-6 md:top-28 md:bottom-10 md:left-10 md:right-10 lg:top-28 lg:bottom-12 lg:left-14 lg:right-14"
+            className="absolute top-28 bottom-10 left-10 right-10 lg:top-28 lg:bottom-12 lg:left-14 lg:right-14"
           >
-            <div className="absolute top-0 left-0 w-16 md:w-24 h-[1px] bg-gradient-to-r from-gold/30 to-transparent" />
-            <div className="absolute top-0 left-0 h-16 md:h-24 w-[1px] bg-gradient-to-b from-gold/30 to-transparent" />
-            <div className="absolute top-0 right-0 w-16 md:w-24 h-[1px] bg-gradient-to-l from-gold/30 to-transparent" />
-            <div className="absolute top-0 right-0 h-16 md:h-24 w-[1px] bg-gradient-to-b from-gold/30 to-transparent" />
-            <div className="absolute bottom-0 left-0 w-16 md:w-24 h-[1px] bg-gradient-to-r from-gold/30 to-transparent" />
-            <div className="absolute bottom-0 left-0 h-16 md:h-24 w-[1px] bg-gradient-to-t from-gold/30 to-transparent" />
-            <div className="absolute bottom-0 right-0 w-16 md:w-24 h-[1px] bg-gradient-to-l from-gold/30 to-transparent" />
-            <div className="absolute bottom-0 right-0 h-16 md:h-24 w-[1px] bg-gradient-to-t from-gold/30 to-transparent" />
+            <div className="absolute top-0 left-0 w-24 h-[1px] bg-gradient-to-r from-gold/30 to-transparent" />
+            <div className="absolute top-0 left-0 h-24 w-[1px] bg-gradient-to-b from-gold/30 to-transparent" />
+            <div className="absolute top-0 right-0 w-24 h-[1px] bg-gradient-to-l from-gold/30 to-transparent" />
+            <div className="absolute top-0 right-0 h-24 w-[1px] bg-gradient-to-b from-gold/30 to-transparent" />
+            <div className="absolute bottom-0 left-0 w-24 h-[1px] bg-gradient-to-r from-gold/30 to-transparent" />
+            <div className="absolute bottom-0 left-0 h-24 w-[1px] bg-gradient-to-t from-gold/30 to-transparent" />
+            <div className="absolute bottom-0 right-0 w-24 h-[1px] bg-gradient-to-l from-gold/30 to-transparent" />
+            <div className="absolute bottom-0 right-0 h-24 w-[1px] bg-gradient-to-t from-gold/30 to-transparent" />
           </motion.div>
         </div>
 
-        {/* Floating gold particles */}
-        <div className="absolute inset-0 z-[1] overflow-hidden pointer-events-none">
+        {/* Floating gold particles — fewer on mobile */}
+        <div className="absolute inset-0 z-[1] overflow-hidden pointer-events-none hidden md:block">
           {[...Array(6)].map((_, i) => (
             <motion.div
               key={i}
@@ -152,18 +152,18 @@ const Index = () => {
           ))}
         </div>
 
-        {/* Hero Content — Left-aligned with parallax fade */}
-        <motion.div className="relative z-10 container mx-auto px-6 lg:px-12 w-full" style={{ opacity: heroOpacity }}>
+        {/* Hero Content */}
+        <motion.div className="relative z-10 container mx-auto px-5 md:px-6 lg:px-12 w-full" style={{ opacity: heroOpacity }}>
           <div className="max-w-2xl">
             {/* Eyebrow */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
-              className="flex items-center gap-4 mb-6"
+              className="flex items-center gap-3 mb-4 md:mb-6"
             >
-              <div className="w-10 h-[1px] bg-gold/50" />
-              <span className="text-gold/70 text-[10px] md:text-[11px] tracking-[0.35em] uppercase font-medium">
+              <div className="w-8 md:w-10 h-[1px] bg-gold/50" />
+              <span className="text-gold/70 text-[9px] md:text-[11px] tracking-[0.3em] md:tracking-[0.35em] uppercase font-medium">
                 Est. 2015 &mdash; Bangalore
               </span>
             </motion.div>
@@ -173,15 +173,15 @@ const Index = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.2 }}
-              className="font-heading mb-6"
+              className="font-heading mb-4 md:mb-6"
             >
-              <span className="block text-cream/40 text-sm md:text-lg lg:text-xl font-light tracking-[0.25em] uppercase mb-3">
+              <span className="block text-cream/40 text-xs md:text-lg lg:text-xl font-light tracking-[0.2em] md:tracking-[0.25em] uppercase mb-2 md:mb-3">
                 Where Beauty Meets
               </span>
-              <span className="block text-cream text-4xl md:text-6xl lg:text-7xl font-bold leading-[0.9] tracking-tight">
+              <span className="block text-cream text-[2.5rem] md:text-6xl lg:text-7xl font-bold leading-[0.9] tracking-tight">
                 Elegance
               </span>
-              <span className="block text-gold text-4xl md:text-6xl lg:text-7xl font-bold leading-[0.9] tracking-tight mt-1">
+              <span className="block text-gold text-[2.5rem] md:text-6xl lg:text-7xl font-bold leading-[0.9] tracking-tight mt-1">
                 & Artistry
               </span>
             </motion.h1>
@@ -191,9 +191,9 @@ const Index = () => {
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.8, delay: 0.5 }}
-              className="origin-left mb-5"
+              className="origin-left mb-4 md:mb-5"
             >
-              <div className="w-16 md:w-20 h-[2px] bg-gradient-to-r from-gold to-gold/10" />
+              <div className="w-12 md:w-20 h-[2px] bg-gradient-to-r from-gold to-gold/10" />
             </motion.div>
 
             {/* Description */}
@@ -201,7 +201,7 @@ const Index = () => {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.5 }}
-              className="text-cream/45 text-sm md:text-base max-w-md mb-8 leading-relaxed font-light"
+              className="text-cream/45 text-xs md:text-base max-w-md mb-6 md:mb-8 leading-relaxed font-light pr-10 md:pr-0"
             >
               Premium hair, skin & makeup services crafted with precision and passion. Experience the art of transformation.
             </motion.p>
@@ -211,18 +211,18 @@ const Index = () => {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.7 }}
-              className="flex flex-col sm:flex-row gap-3 mb-10"
+              className="flex flex-col sm:flex-row gap-2.5 md:gap-3 mb-8 md:mb-10 pr-10 md:pr-0"
             >
               <Link
                 to="/contact"
-                className="group inline-flex items-center justify-center gap-3 px-8 py-3.5 text-xs font-semibold tracking-[0.15em] uppercase bg-gold text-primary hover:bg-gold-light transition-all duration-500 hover:shadow-[0_0_30px_rgba(212,175,55,0.25)]"
+                className="group inline-flex items-center justify-center gap-2 md:gap-3 px-6 md:px-8 py-3 md:py-3.5 text-[10px] md:text-xs font-semibold tracking-[0.15em] uppercase bg-gold text-primary hover:bg-gold-light transition-all duration-500 hover:shadow-[0_0_30px_rgba(212,175,55,0.25)]"
               >
                 Book Appointment
-                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                <ArrowRight className="w-3 h-3 md:w-3.5 md:h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
               <Link
                 to="/hair"
-                className="inline-flex items-center justify-center gap-3 px-8 py-3.5 text-xs font-medium tracking-[0.15em] uppercase border border-cream/15 text-cream/60 hover:border-gold/40 hover:text-gold transition-all duration-500 backdrop-blur-sm"
+                className="inline-flex items-center justify-center gap-2 md:gap-3 px-6 md:px-8 py-3 md:py-3.5 text-[10px] md:text-xs font-medium tracking-[0.15em] uppercase border border-cream/15 text-cream/60 hover:border-gold/40 hover:text-gold transition-all duration-500 backdrop-blur-sm"
               >
                 Our Services
               </Link>
@@ -233,7 +233,7 @@ const Index = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 1 }}
-              className="flex gap-8 md:gap-12 pt-6 border-t border-cream/8"
+              className="flex gap-6 md:gap-12 pt-5 md:pt-6 border-t border-cream/8"
             >
               {[
                 { value: '10+', label: 'Years' },
@@ -241,20 +241,20 @@ const Index = () => {
                 { value: '15+', label: 'Brands' },
               ].map((stat) => (
                 <div key={stat.label}>
-                  <span className="block text-gold text-2xl md:text-3xl font-heading font-bold leading-none">{stat.value}</span>
-                  <span className="text-cream/25 text-[9px] md:text-[10px] tracking-[0.2em] uppercase mt-1.5 block">{stat.label}</span>
+                  <span className="block text-gold text-xl md:text-3xl font-heading font-bold leading-none">{stat.value}</span>
+                  <span className="text-cream/25 text-[8px] md:text-[10px] tracking-[0.15em] md:tracking-[0.2em] uppercase mt-1 md:mt-1.5 block">{stat.label}</span>
                 </div>
               ))}
             </motion.div>
           </div>
         </motion.div>
 
-        {/* Scroll Indicator — right side */}
+        {/* Scroll Indicator — hidden on mobile */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 2, duration: 1 }}
-          className="absolute bottom-6 right-8 md:right-14 z-10"
+          className="absolute bottom-6 right-8 md:right-14 z-10 hidden md:block"
         >
           <motion.div
             animate={{ y: [0, 6, 0] }}
