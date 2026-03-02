@@ -76,7 +76,7 @@ const About = () => {
                   <span className="text-muted-foreground text-sm">Happy Brides</span>
                 </div>
                 <div className="service-card text-center">
-                  <span className="block text-4xl font-bold text-accent mb-2">10+</span>
+                  <span className="block text-4xl font-bold text-accent mb-2">20+</span>
                   <span className="text-muted-foreground text-sm">Years Experience</span>
                 </div>
                 <div className="service-card text-center">
