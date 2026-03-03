@@ -83,7 +83,7 @@ const Index = () => {
   ];
 
   const highlights = [
-    { title: 'Experienced Stylists', description: 'Over 10 years of expertise in hair, skin & makeup artistry.' },
+    { title: 'Experienced Stylists', description: 'Over 20 years of expertise in hair, skin & makeup artistry.' },
     { title: 'Premium Products', description: 'We use only professional-grade, tested products from top brands.' },
     { title: 'Personalized Care', description: 'Every service is tailored to your unique needs and preferences.' },
     { title: 'Hygienic Environment', description: 'Sanitized tools and clean spaces for your safety and comfort.' },
@@ -164,7 +164,7 @@ const Index = () => {
             >
               <div className="w-8 md:w-10 h-[1px] bg-gold/50" />
               <span className="text-gold/70 text-[9px] md:text-[11px] tracking-[0.3em] md:tracking-[0.35em] uppercase font-medium">
-                Est. 2015 &mdash; Bangalore
+                Est. 2012 &mdash; Bangalore
               </span>
             </motion.div>
 
@@ -176,13 +176,13 @@ const Index = () => {
               className="font-heading mb-4 md:mb-6"
             >
               <span className="block text-cream/40 text-xs md:text-lg lg:text-xl font-light tracking-[0.2em] md:tracking-[0.25em] uppercase mb-2 md:mb-3">
-                Where Beauty Meets
+                Bangalore's Trusted Salon for
               </span>
               <span className="block text-cream text-[2.5rem] md:text-6xl lg:text-7xl font-bold leading-[0.9] tracking-tight">
-                Elegance
+                Bridal & Premium
               </span>
               <span className="block text-gold text-[2.5rem] md:text-6xl lg:text-7xl font-bold leading-[0.9] tracking-tight mt-1">
-                & Artistry
+                Grooming
               </span>
             </motion.h1>
 
@@ -236,8 +236,8 @@ const Index = () => {
               className="flex gap-6 md:gap-12 pt-5 md:pt-6 border-t border-cream/8"
             >
               {[
-                { value: '10+', label: 'Years' },
-                { value: '500+', label: 'Brides' },
+                { value: '20+', label: 'Years' },
+                { value: '100+', label: 'Brides' },
                 { value: '15+', label: 'Brands' },
               ].map((stat) => (
                 <div key={stat.label}>

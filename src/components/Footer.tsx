@@ -138,7 +138,7 @@ const Footer = () => {
               </li>
               <li className="flex items-start gap-3 text-cream-dark text-sm">
                 <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                <span>Bengaluru, Karnataka, India</span>
+                <span>#20, 1st Cross, Sumukha Layout, Abbiah Naidu Studio Road, Chikkalasandra, Bangalore - 61</span>
               </li>
             </ul>
           </motion.div>

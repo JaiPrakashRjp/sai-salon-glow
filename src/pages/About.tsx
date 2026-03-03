@@ -23,7 +23,7 @@ const About = () => {
     { year: '2017', milestone: 'Introduced advanced hair treatments' },
     { year: '2019', milestone: 'Launched bridal makeup studio' },
     { year: '2022', milestone: 'Expanded services with skincare treatments' },
-    { year: '2024', milestone: 'Celebrating 500+ happy brides' },
+    { year: '2024', milestone: 'Celebrating 100+ happy brides' },
   ];
 
   return (
@@ -72,7 +72,7 @@ const About = () => {
             <FadeIn delay={0.2}>
               <div className="grid grid-cols-2 gap-4">
                 <div className="service-card text-center">
-                  <span className="block text-4xl font-bold text-accent mb-2">500+</span>
+                  <span className="block text-4xl font-bold text-accent mb-2">100+</span>
                   <span className="text-muted-foreground text-sm">Happy Brides</span>
                 </div>
                 <div className="service-card text-center">
